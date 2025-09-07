@@ -1,4 +1,5 @@
 /**
+/**
  * Geolocation Script for Public Feedback System
  * Handles location detection and reverse geocoding
  */
@@ -95,7 +96,7 @@ class GeolocationManager {
             getLocationBtn.classList.remove('btn-outline-primary');
             getLocationBtn.classList.add('btn-success');
         }).catch((error) => {
-            console.error('All geocoding attempts failed:', error);
+            console.warn('Geocoding failed:', error);
             
             // CRITICAL FALLBACK: Ensure address field is populated even when geocoding completely fails
             const addressInput = document.getElementById('address');
@@ -117,7 +118,7 @@ class GeolocationManager {
     }
 
     onLocationError(error) {
-        console.error('Geolocation error:', error);
+        console.warn('Geolocation error:', error);
         
         const getLocationBtn = document.getElementById('getLocationBtn');
         getLocationBtn.disabled = false;

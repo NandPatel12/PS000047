@@ -8,7 +8,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #e0fbfc 0%, #3d5a80 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             display: flex;
@@ -30,7 +30,7 @@
             margin-bottom: 2rem;
         }
         .login-icon {
-            background: linear-gradient(45deg, #007bff, #0056b3);
+            background: linear-gradient(45deg, #3d5a80, #293241);
             color: white;
             width: 70px;
             height: 70px;
@@ -39,10 +39,10 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 1rem;
-            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(61, 90, 128, 0.3);
         }
         .btn-primary {
-            background: linear-gradient(45deg, #007bff, #0056b3);
+            background: linear-gradient(45deg, #3d5a80, #293241);
             border: none;
             border-radius: 10px;
             padding: 12px;
@@ -51,7 +51,8 @@
         }
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+            box-shadow: 0 8px 25px rgba(61, 90, 128, 0.4);
+            background: linear-gradient(45deg, #ee6c4d, #98c1d9);
         }
         .form-control {
             border-radius: 10px;
@@ -60,12 +61,12 @@
             transition: all 0.3s ease;
         }
         .form-control:focus {
-            border-color: #007bff;
-            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+            border-color: #3d5a80;
+            box-shadow: 0 0 0 0.2rem rgba(61, 90, 128, 0.15);
         }
         .input-group-text {
             border-radius: 10px;
-            border: 2px solid #e9ecef;
+            border: 2px solid #98c1d9;
             background: transparent;
         }
         .form-label {
@@ -195,6 +196,36 @@
             constructor() {
                 this.initializeForm();
                 this.checkRememberedLogin();
+                
+                // Prevent auto-redirect when coming from unauthorized access
+                this.preventAutoRedirect();
+            }
+
+            preventAutoRedirect() {
+                // Check if coming from unauthorized access or if there's a login intent
+                const urlParams = new URLSearchParams(window.location.search);
+                const fromUnauth = urlParams.get('from') === 'unauth';
+                const referrer = document.referrer;
+                
+                console.debug('🔍 Checking auto-redirect prevention (admin):');
+                console.debug('- From unauthorized access:', fromUnauth);
+                console.debug('- Referrer:', referrer);
+                console.debug('- Current URL params:', urlParams.toString());
+                
+                // Allow login page to stay if:
+                // 1. Coming from unauthorized access
+                // 2. Referrer contains 'dashboard'
+                // 3. Manual navigation
+                if (fromUnauth || referrer.includes('dashboard') || !referrer) {
+                    console.debug('✅ Admin login page access allowed - preventing auto-redirect');
+                    
+                    // Clear any existing authentication state to prevent auto-redirect
+                    sessionStorage.removeItem('admin_authenticated');
+                    return true; // Indicate that auto-redirect should be prevented
+                }
+                
+                console.debug('❌ No special conditions - allow normal auto-redirect behavior');
+                return false; // Allow normal auto-redirect behavior
             }
 
             initializeForm() {
@@ -261,14 +292,35 @@
             }
 
             async authenticate(username, password) {
-                // Simulate API authentication with realistic delay
-                return new Promise((resolve) => {
-                    setTimeout(() => {
-                        // Check against admin credentials
-                        const isValid = (username === 'admin@live.com' && password === 'admin#admin');
-                        resolve(isValid);
-                    }, 1200);
-                });
+                try {
+                    const response = await fetch('authenticate.php', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        },
+                        body: JSON.stringify({
+                            username: username,
+                            password: password
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        return true;
+                    } else {
+                        console.error('Authentication failed:', result.message);
+                        return false;
+                    }
+                } catch (error) {
+                    console.error('Authentication error:', error);
+                    return false;
+                }
             }
 
             validateForm() {
@@ -409,13 +461,20 @@
 
         // Initialize login system
         document.addEventListener('DOMContentLoaded', function() {
-            new AdminLogin();
+            const loginInstance = new AdminLogin();
+            
+            // Check if already authenticated, but respect auto-redirect prevention
+            if (sessionStorage.getItem('admin_authenticated') === 'true') {
+                const shouldPreventRedirect = loginInstance.preventAutoRedirect();
+                
+                if (!shouldPreventRedirect) {
+                    console.debug('🔄 Auto-redirecting to dashboard (admin already authenticated)');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    console.debug('🛑 Auto-redirect prevented - admin came from unauthorized access or dashboard');
+                }
+            }
         });
-
-        // Check if already authenticated
-        if (sessionStorage.getItem('admin_authenticated') === 'true') {
-            window.location.href = 'dashboard.html';
-        }
 
         // Security: Clear any console logs
         console.clear();
@@ -517,13 +576,20 @@
 
         // Initialize login system
         document.addEventListener('DOMContentLoaded', function() {
-            new AdminLogin();
+            const loginInstance = new AdminLogin();
+            
+            // Check if already authenticated, but respect auto-redirect prevention
+            if (sessionStorage.getItem('admin_authenticated') === 'true') {
+                const shouldPreventRedirect = loginInstance.preventAutoRedirect();
+                
+                if (!shouldPreventRedirect) {
+                    console.debug('🔄 Auto-redirecting to dashboard (admin already authenticated)');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    console.debug('🛑 Auto-redirect prevented - admin came from unauthorized access or dashboard');
+                }
+            }
         });
-
-        // Check if already authenticated
-        if (sessionStorage.getItem('admin_authenticated') === 'true') {
-            window.location.href = 'dashboard.html';
-        }
 
         // Security: Clear any console logs
         console.clear();

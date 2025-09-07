@@ -15,26 +15,53 @@ header('Content-Type: text/html; charset=UTF-8');
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
+        body {
+            background: linear-gradient(135deg, #e0fbfc 0%, #3d5a80 100%);
+            min-height: 100vh;
+        }
         .check-item {
             padding: 10px;
             margin: 5px 0;
-            border-radius: 5px;
-            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            border: 1px solid #98c1d9;
         }
         .check-pass {
-            background-color: #d4edda;
-            border-color: #c3e6cb;
-            color: #155724;
+            background-color: rgba(152, 193, 217, 0.2);
+            border-color: #98c1d9;
+            color: #293241;
         }
         .check-fail {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
+            background-color: rgba(238, 108, 77, 0.2);
+            border-color: #ee6c4d;
+            color: #293241;
         }
         .check-warning {
-            background-color: #fff3cd;
-            border-color: #ffeaa7;
-            color: #856404;
+            background-color: rgba(238, 108, 77, 0.15);
+            border-color: #ee6c4d;
+            color: #293241;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(61, 90, 128, 0.3);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #3d5a80, #293241);
+            border: none;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #ee6c4d, #98c1d9);
+            color: white;
+        }
+        .btn-success {
+            background: linear-gradient(45deg, #98c1d9, #3d5a80);
+            border: none;
+            color: white;
+        }
+        .btn-success:hover {
+            background: linear-gradient(45deg, #3d5a80, #293241);
+            color: white;
         }
     </style>
 </head>

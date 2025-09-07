@@ -617,7 +617,7 @@
             startAutoRefresh() {
                 // Auto refresh every 1 minute (60000 milliseconds)
                 this.autoRefreshInterval = setInterval(() => {
-                    console.log('Auto-refreshing dashboard data...');
+                    console.debug('Auto-refreshing dashboard data...');
                     this.loadReports();
                     this.updateLastUpdatedTime();
                 }, 60000);
@@ -670,7 +670,7 @@
 
             async loadReports() {
                 try {
-                    console.log('Loading reports from API...');
+                    console.debug('Loading reports from API...');
                     
                     const response = await fetch('get_reports.php');
                     
@@ -679,11 +679,11 @@
                     }
                     
                     const data = await response.json();
-                    console.log('API Response:', data);
+                    console.debug('API Response:', data);
                     
                     if (data.success && Array.isArray(data.data)) {
                         this.reports = data.data;
-                        console.log('✅ Successfully loaded reports from database:', this.reports.length);
+                        console.debug('✅ Successfully loaded reports from database:', this.reports.length);
                         
                         // Show success message with more details
                         const message = data.message.includes('database') 
@@ -698,11 +698,11 @@
                         throw new Error(data.message || 'Invalid response format from server');
                     }
                 } catch (error) {
-                    console.error('❌ Failed to fetch reports from database:', error);
+                    console.warn('❌ Failed to fetch reports from database:', error);
                     
                     // Fallback to sample data
                     this.reports = this.generateSampleReports();
-                    console.log('🔄 Using fallback sample data:', this.reports.length);
+                    console.debug('🔄 Using fallback sample data:', this.reports.length);
                     
                     this.showAlert('warning', 
                         `⚠️ Database connection failed. Using sample data (${this.reports.length} reports). Check database connection.`
@@ -720,7 +720,7 @@
                     this.loadCompletedReports();
                 }
                 
-                console.log(`📊 Dashboard updated with ${this.reports.length} reports`);
+                console.debug(`📊 Dashboard updated with ${this.reports.length} reports`);
             }
 
             generateSampleReports() {
@@ -944,7 +944,7 @@
                 });
                 
                 // Update the table info
-                console.log(`Displaying ${filteredReports.length} active reports`);
+                console.debug(`Displaying ${filteredReports.length} active reports`);
             }
 
             loadCompletedReports() {
@@ -981,7 +981,7 @@
                 });
                 
                 // Update the table info
-                console.log(`Displaying ${filteredReports.length} completed reports`);
+                console.debug(`Displaying ${filteredReports.length} completed reports`);
             }
 
             initializeTables() {
@@ -1018,12 +1018,12 @@
 
             filterReports() {
                 // Simple filtering implementation
-                console.log('Filtering reports...');
+                console.debug('Filtering reports...');
             }
 
             async loadAnalyticsData() {
                 // Simple analytics implementation
-                console.log('Loading analytics data...');
+                console.debug('Loading analytics data...');
             }
 
             updateLastUpdatedTime() {
@@ -1126,12 +1126,12 @@
 
             async refreshData() {
                 try {
-                    console.log('Manual refresh triggered');
+                    console.debug('Manual refresh triggered');
                     await this.loadReports();
                     this.updateLastUpdatedTime();
                     this.showAlert('success', 'Data refreshed successfully!');
                 } catch (error) {
-                    console.error('Failed to refresh data:', error);
+                    console.warn('Failed to refresh data:', error);
                     this.showAlert('danger', 'Failed to refresh data.');
                 }
             }
@@ -1298,7 +1298,7 @@
                     throw new Error(result.message || 'Failed to update status');
                 }
             } catch (error) {
-                console.error('Error updating status:', error);
+                console.warn('Error updating status:', error);
                 
                 // Check if it's an authentication error
                 if (error.message && error.message.includes('Unauthorized access')) {
@@ -1350,7 +1350,7 @@
                 dashboard.stopAutoRefresh();
                 if (refreshInterval !== '0') {
                     dashboard.autoRefreshInterval = setInterval(() => {
-                        console.log('Auto-refreshing dashboard data...');
+                        console.debug('Auto-refreshing dashboard data...');
                         dashboard.loadReports();
                         dashboard.updateLastUpdatedTime();
                     }, parseInt(refreshInterval) * 1000);
@@ -1422,7 +1422,7 @@
                     showAuthError();
                 }
             }).catch(error => {
-                console.error('Session check failed:', error);
+                console.warn('Session check failed:', error);
                 showAuthError();
             });
         });
@@ -1445,7 +1445,7 @@
                 const result = await response.json();
                 return result.authenticated;
             } catch (error) {
-                console.error('Session check error:', error);
+                console.warn('Session check error:', error);
                 return false;
             }
         }
@@ -1453,13 +1453,13 @@
         // Show authentication error and redirect to login
         function showAuthError() {
             document.body.innerHTML = `
-                <div class="container-fluid vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="container-fluid vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #e0fbfc 0%, #3d5a80 100%);">
                     <div class="card text-center" style="max-width: 400px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
                         <div class="card-body p-4">
                             <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
                             <h4 class="text-danger mb-3">Unauthorized Access</h4>
                             <p class="text-muted mb-4">Please login as admin to access the dashboard.</p>
-                            <a href="../login.html" class="btn btn-primary">
+                            <a href="../login.html?from=unauth" class="btn btn-primary">
                                 <i class="fas fa-sign-in-alt me-2"></i>
                                 Go to Login
                             </a>
