@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Feedback System - Report Issues</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-header {
+            background: rgba(139, 215, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 0;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            border: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+        }
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+        .priority-card {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .priority-card:hover {
+            border-color: #007bff;
+            background-color: rgba(0, 123, 255, 0.1);
+        }
+        .btn-check:checked + .priority-card {
+            border-color: #007bff;
+            background-color: rgba(0, 123, 255, 0.2);
+        }
+        .address-details {
+            background: rgba(240, 248, 255, 0.8);
+            border: 1px solid #e3f2fd;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+        .detail-item {
+            padding: 0.25rem 0;
+            font-size: 0.9rem;
+        }
+        .location-section {
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .location-section.active {
+            border-color: #007bff;
+            background-color: rgba(0, 123, 255, 0.05);
+        }
+        .admin-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 10px;
+        }
+        .admin-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="mb-2">
+                        <i class="fas fa-bolt me-3 text-primary"></i>
+                        Public Feedback System
+                    </h1>
+                    <p class="mb-0 text-muted">Report electricity issues and suggest improvements for your community</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="check-report.html" class="btn admin-btn me-2">
+                        <i class="fas fa-search me-2"></i>
+                        Check My Report
+                    </a>
+                    <button class="btn admin-btn" onclick="showAdminLogin()">
+                        <i class="fas fa-user-shield me-2"></i>
+                        Admin Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Report Form -->
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h3 class="mb-0 text-center">
+                            <i class="fas fa-file-alt me-2"></i>
+                            Submit Your Report
+                        </h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="reportForm" method="POST" enctype="multipart/form-data">
+                            <!-- Issue Type Selection -->
+                            <div class="mb-3">
+                                <label for="issueType" class="form-label">
+                                    <i class="fas fa-list me-2 text-primary"></i>Type of Issue *
+                                </label>
+                                <select class="form-select" id="issueType" name="issue_type" required>
+                                    <option value="">Select issue type...</option>
+                                    <option value="power_outage">⚡ Power Outage</option>
+                                    <option value="broken_pole">🏗️ Broken Electricity Pole</option>
+                                    <option value="damaged_wire">⚠️ Damaged Wire/Cable</option>
+                                    <option value="safety_concern">🛡️ Safety Concern</option>
+                                    <option value="billing_issue">💳 Billing Issue</option>
+                                    <option value="service_improvement">💡 Service Improvement Suggestion</option>
+                                    <option value="other">📝 Other</option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    Please select the type of issue you're reporting.
+                                </div>
+                            </div>
+
+                            <!-- Priority Level -->
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-exclamation-circle me-2 text-primary"></i>Priority Level *
+                                </label>
+                                <div class="row" role="group" aria-label="Priority selection">
+                                    <div class="col-md-3">
+                                        <input type="radio" class="btn-check" name="priority" id="priority-low" value="low" required>
+                                        <label class="priority-card w-100" for="priority-low">
+                                            <i class="fas fa-circle text-success mb-2"></i>
+                                            <div><strong>Low</strong></div>
+                                            <small>Non-urgent</small>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="radio" class="btn-check" name="priority" id="priority-medium" value="medium" required>
+                                        <label class="priority-card w-100" for="priority-medium">
+                                            <i class="fas fa-circle text-info mb-2"></i>
+                                            <div><strong>Medium</strong></div>
+                                            <small>Moderate</small>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="radio" class="btn-check" name="priority" id="priority-high" value="high" required>
+                                        <label class="priority-card w-100" for="priority-high">
+                                            <i class="fas fa-circle text-warning mb-2"></i>
+                                            <div><strong>High</strong></div>
+                                            <small>Important</small>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="radio" class="btn-check" name="priority" id="priority-urgent" value="urgent" required>
+                                        <label class="priority-card w-100" for="priority-urgent">
+                                            <i class="fas fa-exclamation-triangle text-danger mb-2"></i>
+                                            <div><strong>Urgent</strong></div>
+                                            <small>Critical</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please select the priority level for this issue.
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-3">
+                                <label for="description" class="form-label">
+                                    <i class="fas fa-comment-alt me-2 text-primary"></i>Description of Issue *
+                                </label>
+                                <textarea 
+                                    class="form-control" 
+                                    id="description" 
+                                    name="description" 
+                                    rows="4" 
+                                    placeholder="Please provide a detailed description of the issue you're experiencing..."
+                                    required
+                                    minlength="20"
+                                    maxlength="1000"></textarea>
+                                <div class="form-text">
+                                    <span id="charCount">0</span>/1000 characters (minimum 20)
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please provide a detailed description (minimum 20 characters).
+                                </div>
+                            </div>
+
+                            <!-- Location Information -->
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-map-marker-alt me-2 text-primary"></i>Location Information *
+                                </label>
+                                <div class="location-section" id="locationSection">
+                                    <div class="row g-3">
+                                        <div class="col-md-8">
+                                            <input 
+                                                type="text" 
+                                                class="form-control" 
+                                                id="address" 
+                                                name="address" 
+                                                placeholder="Enter complete address (House No, Society, Area, City, State)"
+                                                required>
+                                            <div class="invalid-feedback">
+                                                Please enter the complete address or location.
+                                            </div>
+                                            <div class="form-text">
+                                                <i class="fas fa-info-circle me-1"></i>
+                                                Include house number, society name, nearby landmarks for better service
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <button type="button" class="btn btn-outline-primary w-100" id="getLocationBtn">
+                                                <i class="fas fa-crosshairs me-2"></i>Auto-Detect Location
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary w-100 mt-2" id="clearLocationBtn" style="display: none;">
+                                                <i class="fas fa-times me-2"></i>Clear Location
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Hidden coordinate fields -->
+                                    <input type="hidden" id="latitude" name="latitude">
+                                    <input type="hidden" id="longitude" name="longitude">
+                                    
+                                    <!-- Location status display -->
+                                    <div id="locationDisplay" class="alert d-none mt-3">
+                                        <div id="locationText"></div>
+                                    </div>
+                                    
+                                    <!-- Detailed address breakdown -->
+                                    <div id="detailedAddress" class="d-none mt-3">
+                                        <!-- Address details will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="fas fa-user me-2 text-primary"></i>Contact Information *
+                                </label>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            id="name" 
+                                            name="name" 
+                                            placeholder="Your full name"
+                                            required>
+                                        <div class="invalid-feedback">
+                                            Please enter your full name.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input 
+                                            type="tel" 
+                                            class="form-control" 
+                                            id="phone" 
+                                            name="phone" 
+                                            placeholder="Your phone number"
+                                            required>
+                                        <div class="invalid-feedback">
+                                            Please enter your phone number.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <input 
+                                        type="email" 
+                                        class="form-control" 
+                                        id="email" 
+                                        name="email" 
+                                        placeholder="your.email@example.com"
+                                        required>
+                                    <div class="invalid-feedback">
+                                        Please enter a valid email address.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Photo Upload -->
+                            <div class="mb-3">
+                                <label for="photos" class="form-label">
+                                    <i class="fas fa-camera me-2 text-primary"></i>Photos (Optional)
+                                </label>
+                                <input 
+                                    type="file" 
+                                    class="form-control" 
+                                    id="photos" 
+                                    name="photos[]" 
+                                    multiple 
+                                    accept="image/*">
+                                <div class="form-text">
+                                    Upload photos of the issue (Max 5 files, 5MB each)
+                                </div>
+                            </div>
+
+                            <!-- Notifications -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input 
+                                        class="form-check-input" 
+                                        type="checkbox" 
+                                        id="notifications" 
+                                        name="notifications" 
+                                        value="1">
+                                    <label class="form-check-label" for="notifications">
+                                        <i class="fas fa-bell me-2"></i>
+                                        Send me email updates about this issue
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                    <i class="fas fa-paper-plane me-2"></i>
+                                    <span id="submitText">Submit Report</span>
+                                    <div class="spinner-border spinner-border-sm ms-2 d-none" id="submitSpinner" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary">
+                                    <i class="fas fa-undo me-2"></i>Clear Form
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin Login Modal -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Admin Access
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-user-shield fa-3x text-primary mb-3"></i>
+                        <p class="text-muted">Access the admin dashboard to manage reports and system settings.</p>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading mb-3">
+                            <i class="fas fa-key me-2"></i>
+                            Admin Credentials
+                        </h6>
+                        <div class="mb-2">
+                            <strong>Email:</strong> 
+                            <code>admin@live.com</code>
+                            <button class="btn btn-sm btn-outline-primary ms-2" onclick="copyToClipboard('admin@live.com')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                        <div>
+                            <strong>Password:</strong> 
+                            <code>admin#admin</code>
+                            <button class="btn btn-sm btn-outline-primary ms-2" onclick="copyToClipboard('admin#admin')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </button>
+                    <a href="../backend/admin/login.html" class="btn btn-primary">
+                        <i class="fas fa-sign-in-alt me-2"></i>Go to Admin Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Report Submitted Successfully
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <p>Thank you for your report! We have received your submission and will review it shortly.</p>
+                    <div class="alert alert-info">
+                        <strong>Reference ID:</strong> 
+                        <span id="referenceId" class="fw-bold text-primary"></span>
+                        <button class="btn btn-sm btn-outline-primary ms-2" onclick="copyReferenceId()" title="Copy to clipboard">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="mb-0">You can use this reference ID to track the status of your report.</p>
+                    <div class="mt-3">
+                        <a href="check-report.html" class="btn btn-outline-primary">
+                            <i class="fas fa-search me-2"></i>
+                            Check Report Status
+                        </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">
+                        <i class="fas fa-home me-2"></i>Close
+                    </button>
+                    <button type="button" class="btn btn-primary" onclick="window.location.reload()">
+                        <i class="fas fa-plus me-2"></i>Submit Another Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/geolocation.js"></script>
+    
+    <script>
+        // Form submission handler
+        document.getElementById('reportForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitSpinner = document.getElementById('submitSpinner');
+            
+            // Validate form
+            if (!this.checkValidity()) {
+                e.stopPropagation();
+                this.classList.add('was-validated');
+                
+                // Show first validation error
+                const firstInvalid = this.querySelector(':invalid');
+                if (firstInvalid) {
+                    firstInvalid.focus();
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitText.textContent = 'Submitting...';
+            submitSpinner.classList.remove('d-none');
+            
+            try {
+                const formData = new FormData(this);
+                
+                const response = await fetch('../backend/simple_submit.php', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+                
+                // Check if response is ok
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                // Get response text first
+                const responseText = await response.text();
+                
+                // Try to parse as JSON
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (jsonError) {
+                    console.error('JSON parse error:', jsonError);
+                    console.error('Response text:', responseText);
+                    throw new Error('Invalid response format from server');
+                }
+                
+                if (result.success) {
+                    // Show success modal
+                    document.getElementById('referenceId').textContent = result.referenceId || 'REF' + Date.now();
+                    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+                    successModal.show();
+                    
+                    // Reset form
+                    this.reset();
+                    this.classList.remove('was-validated');
+                    document.getElementById('charCount').textContent = '0';
+                    document.getElementById('locationDisplay').classList.add('d-none');
+                } else {
+                    // Show validation errors
+                    if (result.errors && Object.keys(result.errors).length > 0) {
+                        // Display field-specific errors
+                        Object.keys(result.errors).forEach(fieldName => {
+                            const field = document.getElementById(fieldName) || document.querySelector(`[name="${fieldName}"]`);
+                            if (field) {
+                                field.classList.add('is-invalid');
+                                const feedback = field.parentNode.querySelector('.invalid-feedback');
+                                if (feedback) {
+                                    feedback.textContent = result.errors[fieldName];
+                                }
+                            }
+                        });
+                        
+                        // Focus on first error field
+                        const firstErrorField = Object.keys(result.errors)[0];
+                        const firstField = document.getElementById(firstErrorField) || document.querySelector(`[name="${firstErrorField}"]`);
+                        if (firstField) {
+                            firstField.focus();
+                            firstField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                    
+                    throw new Error(result.message || 'Submission failed');
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('Error submitting report: ' + error.message + '. Please try again.');
+            } finally {
+                // Reset button state
+                submitBtn.disabled = false;
+                submitText.textContent = 'Submit Report';
+                submitSpinner.classList.add('d-none');
+            }
+        });
+        
+        // Character counter for description
+        document.getElementById('description').addEventListener('input', function() {
+            document.getElementById('charCount').textContent = this.value.length;
+            // Clear validation error when user starts typing
+            if (this.classList.contains('is-invalid')) {
+                this.classList.remove('is-invalid');
+            }
+        });
+        
+        // Clear validation errors when user starts typing
+        document.querySelectorAll('input, select, textarea').forEach(function(field) {
+            field.addEventListener('input', function() {
+                if (this.classList.contains('is-invalid')) {
+                    this.classList.remove('is-invalid');
+                }
+            });
+        });
+        
+        // Enhanced location functionality integration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add clear location button functionality
+            const clearLocationBtn = document.getElementById('clearLocationBtn');
+            if (clearLocationBtn) {
+                clearLocationBtn.addEventListener('click', function() {
+                    if (window.geolocationManager) {
+                        window.geolocationManager.clearLocation();
+                    }
+                    this.style.display = 'none';
+                    const locationSection = document.getElementById('locationSection');
+                    if (locationSection) {
+                        locationSection.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Show clear button when location is detected
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.target.id === 'locationDisplay') {
+                        const locationDisplay = document.getElementById('locationDisplay');
+                        const clearBtn = document.getElementById('clearLocationBtn');
+                        const locationSection = document.getElementById('locationSection');
+                        
+                        if (locationDisplay && !locationDisplay.classList.contains('d-none')) {
+                            if (clearBtn) clearBtn.style.display = 'block';
+                            if (locationSection) locationSection.classList.add('active');
+                        } else {
+                            if (clearBtn) clearBtn.style.display = 'none';
+                            if (locationSection) locationSection.classList.remove('active');
+                        }
+                    }
+                });
+            });
+            
+            const locationDisplay = document.getElementById('locationDisplay');
+            if (locationDisplay) {
+                observer.observe(locationDisplay, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+        
+        // Make geolocationManager globally accessible
+        window.geolocationManager = geolocationManager;
+        function showAdminLogin() {
+            const modal = new bootstrap.Modal(document.getElementById('adminLoginModal'));
+            modal.show();
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Copied to clipboard!');
+            }).catch(function() {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Copied to clipboard!');
+            });
+        }
+        
+        function copyReferenceId() {
+            const referenceId = document.getElementById('referenceId').textContent;
+            copyToClipboard(referenceId);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Public Feedback System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .sidebar {
+            background: white;
+            border-right: 1px solid #dee2e6;
+            min-height: 100vh;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+        }
+        .sidebar .nav-link {
+            color: #495057;
+            border-radius: 5px;
+            margin: 2px 5px;
+            padding: 10px 15px;
+        }
+        .sidebar .nav-link:hover {
+            background: #e9ecef;
+            color: #007bff;
+        }
+        .sidebar .nav-link.active {
+            background: #007bff;
+            color: white;
+        }
+        .main-content {
+            background: white;
+            border-radius: 8px;
+            margin: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .stat-card {
+            background: #007bff;
+            color: white;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+            height: 100%;
+            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.1);
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.2);
+        }
+        .card {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+        .table th {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .btn-sm {
+            font-size: 0.8rem;
+        }
+        .status-dropdown {
+            border: none;
+            background: transparent;
+            color: white;
+            font-weight: 500;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+        .status-dropdown:focus {
+            box-shadow: none;
+            outline: 2px solid rgba(255,255,255,0.5);
+        }
+        .status-dropdown.bg-primary {
+            background-color: #0d6efd !important;
+        }
+        .status-dropdown.bg-warning {
+            background-color: #ffc107 !important;
+            color: #000 !important;
+        }
+        .status-dropdown.bg-success {
+            background-color: #198754 !important;
+        }
+        .status-dropdown.bg-secondary {
+            background-color: #6c757d !important;
+        }
+        .stat-card .card-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            opacity: 0.85;
+            line-height: 1.1;
+        }
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 0.9;
+        }
+        .stat-card .card-body {
+            padding: 1.8rem 1.2rem;
+            text-align: left;
+        }
+        .stat-card .d-flex {
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .stat-card i {
+            opacity: 0.7;
+            font-size: 1.8rem !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+                <div class="position-sticky pt-3">
+                    <div class="text-center mb-4">
+                        <h5 class="text-primary">
+                            <i class="fas fa-bolt me-2"></i>
+                            Admin Panel
+                        </h5>
+                        <small class="text-muted">Public Feedback System</small>
+                    </div>
+                    
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#" data-section="dashboard">
+                                <i class="fas fa-tachometer-alt me-2"></i>
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="reports">
+                                <i class="fas fa-file-alt me-2"></i>
+                                Active Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="completed">
+                                <i class="fas fa-check-circle me-2"></i>
+                                Completed Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="users">
+                                <i class="fas fa-users me-2"></i>
+                                User Management
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-section="settings">
+                                <i class="fas fa-cog me-2"></i>
+                                Settings
+                            </a>
+                        </li>
+                    </ul>
+
+                    <hr class="text-muted">
+                    
+                    <div class="text-center">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="fas fa-user-circle me-2 text-primary"></i>
+                            <div>
+                                <small><strong>Administrator</strong></small><br>
+                                <small class="text-muted">admin@live.com</small>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-1">
+                            <a href="../../frontend/index.html" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-external-link-alt me-1"></i>Public Site
+                            </a>
+                            <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+    <i class="fas fa-sign-out-alt me-1"></i>Logout
+</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10">
+                <div class="main-content">
+                    <!-- Header -->
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pb-2 mb-3 border-bottom">
+                        <h1 class="h2" id="pageTitle">Dashboard</h1>
+                        <div class="btn-toolbar mb-2 mb-md-0">
+                            <button type="button" class="btn btn-sm btn-primary me-2" onclick="refreshData()">
+                                <i class="fas fa-sync-alt me-1"></i>Refresh
+                            </button>
+                            <div class="badge bg-primary">
+                                <i class="fas fa-clock me-1"></i>
+                                Last updated: <span id="lastUpdated">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Section -->
+                    <div id="section-dashboard" class="content-section">
+                        <!-- Statistics Cards -->
+                        <div class="row mb-4 justify-content-center">
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-3">
+                                <div class="card stat-card text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Urgent</h6>
+                                                <h3 class="mb-0" id="urgentCount">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-exclamation-triangle fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-3">
+                                <div class="card stat-card text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">High</h6>
+                                                <h3 class="mb-0" id="highCount">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-arrow-up fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-3">
+                                <div class="card stat-card text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Total</h6>
+                                                <h3 class="mb-0" id="totalCount">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-file-alt fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-3">
+                                <div class="card stat-card text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Resolved</h6>
+                                                <h3 class="mb-0" id="resolvedCount">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-check-circle fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6 mb-3">
+                                <div class="card stat-card text-white">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title">Complete</h6>
+                                                <h3 class="mb-0" id="completedCount">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-flag-checkered fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Active Reports -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h6 class="m-0 text-primary">Recent Active Reports</h6>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="showActiveReports()">
+                                            View All Active
+                                        </button>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Reference</th>
+                                                        <th>Type</th>
+                                                        <th>Priority</th>
+                                                        <th>Status</th>
+                                                        <th>Submitted</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="recentReportsBody">
+                                                    <!-- Data will be loaded here -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Reports Section -->
+                    <div id="section-reports" class="content-section d-none">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="m-0 text-primary">Active Reports Management</h6>
+                                <div>
+                                    <select class="form-select form-select-sm d-inline-block w-auto me-2" id="statusFilter">
+                                        <option value="">All Active Statuses</option>
+                                        <option value="reported">Reported</option>
+                                        <option value="in_progress">In Progress</option>
+                                    </select>
+                                    <select class="form-select form-select-sm d-inline-block w-auto" id="priorityFilter">
+                                        <option value="">All Priorities</option>
+                                        <option value="urgent">Urgent</option>
+                                        <option value="high">High</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Reference</th>
+                                                <th>Type</th>
+                                                <th>Priority</th>
+                                                <th>Status</th>
+                                                <th>Description</th>
+                                                <th>Contact</th>
+                                                <th>Submitted</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="allReportsBody">
+                                            <!-- Active reports data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completed Reports Section -->
+                    <div id="section-completed" class="content-section d-none">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="m-0 text-primary">Completed Reports Archive</h6>
+                                <div>
+                                    <select class="form-select form-select-sm d-inline-block w-auto me-2" id="completedStatusFilter">
+                                        <option value="">All Completed</option>
+                                        <option value="resolved">Resolved</option>
+                                        <option value="closed">Closed</option>
+                                    </select>
+                                    <select class="form-select form-select-sm d-inline-block w-auto" id="completedPriorityFilter">
+                                        <option value="">All Priorities</option>
+                                        <option value="urgent">Urgent</option>
+                                        <option value="high">High</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Reference</th>
+                                                <th>Type</th>
+                                                <th>Priority</th>
+                                                <th>Status</th>
+                                                <th>Description</th>
+                                                <th>Contact</th>
+                                                <th>Submitted</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="completedReportsBody">
+                                            <!-- Completed reports data will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management Section -->
+                    <div id="section-users" class="content-section d-none">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="m-0 text-primary">User Management</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Role</th>
+                                                <th>Status</th>
+                                                <th>Last Login</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usersBody">
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Administrator</td>
+                                                <td>admin@live.com</td>
+                                                <td><span class="badge bg-danger">Admin</span></td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>Just now</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-warning">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>John Manager</td>
+                                                <td>manager@example.com</td>
+                                                <td><span class="badge bg-warning">Manager</span></td>
+                                                <td><span class="badge bg-success">Active</span></td>
+                                                <td>2 hours ago</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-warning">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="fas fa-ban"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div id="section-settings" class="content-section d-none">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 text-primary">System Settings</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <form>
+                                            <div class="mb-3">
+                                                <label class="form-label">Auto-refresh Interval</label>
+                                                <select class="form-select" id="refreshInterval">
+                                                    <option value="30">30 seconds</option>
+                                                    <option value="60" selected>1 minute</option>
+                                                    <option value="300">5 minutes</option>
+                                                    <option value="0">Manual only</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Items per page</label>
+                                                <select class="form-select" id="itemsPerPage">
+                                                    <option value="10">10</option>
+                                                    <option value="25" selected>25</option>
+                                                    <option value="50">50</option>
+                                                </select>
+                                            </div>
+                                            <div class="mb-3 form-check">
+                                                <input type="checkbox" class="form-check-input" id="enableNotifications" checked>
+                                                <label class="form-check-label" for="enableNotifications">
+                                                    Enable notifications
+                                                </label>
+                                            </div>
+                                            <button type="button" class="btn btn-primary" onclick="saveSettings()">
+                                                <i class="fas fa-save me-2"></i>Save Settings
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h6 class="m-0 text-primary">System Information</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <table class="table table-sm">
+                                            <tr>
+                                                <td><strong>Version:</strong></td>
+                                                <td>1.0.0</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Database:</strong></td>
+                                                <td><span class="badge bg-success">Connected</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Server:</strong></td>
+                                                <td>Apache/XAMPP</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>PHP Version:</strong></td>
+                                                <td>8.x</td>
+                                            </tr>
+                                        </table>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="testConnection()">
+                                            <i class="fas fa-plug me-2"></i>Test Connection
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Report Detail Modal -->
+    <div class="modal fade" id="reportDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Report Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="reportDetailContent">
+                    <!-- Content will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="editReport()">Edit Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function logout() {
+        // Confirm before logout
+        if (confirm('Are you sure you want to logout?')) {
+            // Clear client-side storage
+            sessionStorage.clear();
+            localStorage.removeItem('remember_admin');
+            
+            // Redirect to logout.php to destroy PHP session
+            window.location.href = '../logout.php';
+        }
+    }
+</script>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Simplified Dashboard Implementation
+        class SimpleDashboard {
+            constructor() {
+                this.currentSection = 'dashboard';
+                this.reports = [];
+                this.autoRefreshInterval = null;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.loadReports();
+                this.updateLastUpdatedTime();
+                this.startAutoRefresh();
+            }
+
+            setupEventListeners() {
+                // Navigation
+                document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const section = e.target.closest('.nav-link').dataset.section;
+                        this.switchSection(section);
+                    });
+                });
+
+                // Filters
+                const statusFilter = document.getElementById('statusFilter');
+                const priorityFilter = document.getElementById('priorityFilter');
+                const completedStatusFilter = document.getElementById('completedStatusFilter');
+                const completedPriorityFilter = document.getElementById('completedPriorityFilter');
+                
+                if (statusFilter) statusFilter.addEventListener('change', () => this.filterActiveReports());
+                if (priorityFilter) priorityFilter.addEventListener('change', () => this.filterActiveReports());
+                if (completedStatusFilter) completedStatusFilter.addEventListener('change', () => this.filterCompletedReports());
+                if (completedPriorityFilter) completedPriorityFilter.addEventListener('change', () => this.filterCompletedReports());
+            }
+
+            startAutoRefresh() {
+                // Auto refresh every 1 minute (60000 milliseconds)
+                this.autoRefreshInterval = setInterval(() => {
+                    console.log('Auto-refreshing dashboard data...');
+                    this.loadReports();
+                    this.updateLastUpdatedTime();
+                }, 60000);
+            }
+
+            stopAutoRefresh() {
+                if (this.autoRefreshInterval) {
+                    clearInterval(this.autoRefreshInterval);
+                    this.autoRefreshInterval = null;
+                }
+            }
+
+            switchSection(sectionName) {
+                // Update navigation
+                document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                document.querySelector(`[data-section="${sectionName}"]`)?.classList.add('active');
+
+                // Hide all sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.add('d-none');
+                });
+
+                // Show selected section
+                const targetSection = document.getElementById(`section-${sectionName}`);
+                if (targetSection) {
+                    targetSection.classList.remove('d-none');
+                }
+
+                // Update page title
+                const titles = {
+                    dashboard: 'Dashboard',
+                    reports: 'Active Reports',
+                    completed: 'Completed Reports',
+                    users: 'User Management',
+                    settings: 'Settings'
+                };
+                document.getElementById('pageTitle').textContent = titles[sectionName] || sectionName;
+
+                this.currentSection = sectionName;
+                
+                // Load section-specific data
+                if (sectionName === 'reports') {
+                    this.loadActiveReports();
+                } else if (sectionName === 'completed') {
+                    this.loadCompletedReports();
+                }
+            }
+
+            async loadReports() {
+                try {
+                    console.log('Loading reports from API...');
+                    
+                    const response = await fetch('get_reports.php');
+                    
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    console.log('API Response:', data);
+                    
+                    if (data.success && Array.isArray(data.data)) {
+                        this.reports = data.data;
+                        console.log('✅ Successfully loaded reports from database:', this.reports.length);
+                        
+                        // Show success message with more details
+                        const message = data.message.includes('database') 
+                            ? `✅ Loaded ${this.reports.length} reports from database` 
+                            : `⚠️ Using sample data: ${this.reports.length} reports`;
+                        
+                        this.showAlert(
+                            data.message.includes('database') ? 'success' : 'warning', 
+                            message
+                        );
+                    } else {
+                        throw new Error(data.message || 'Invalid response format from server');
+                    }
+                } catch (error) {
+                    console.error('❌ Failed to fetch reports from database:', error);
+                    
+                    // Fallback to sample data
+                    this.reports = this.generateSampleReports();
+                    console.log('🔄 Using fallback sample data:', this.reports.length);
+                    
+                    this.showAlert('warning', 
+                        `⚠️ Database connection failed. Using sample data (${this.reports.length} reports). Check database connection.`
+                    );
+                }
+                
+                // Update all dashboard components
+                this.updateStatCards();
+                this.updateRecentReportsTable();
+                
+                // Refresh all reports if currently viewing reports section
+                if (this.currentSection === 'reports') {
+                    this.loadActiveReports();
+                } else if (this.currentSection === 'completed') {
+                    this.loadCompletedReports();
+                }
+                
+                console.log(`📊 Dashboard updated with ${this.reports.length} reports`);
+            }
+
+            generateSampleReports() {
+                const sampleReports = [];
+                const types = ['power_outage', 'broken_pole', 'damaged_wire', 'safety_concern', 'billing_issue'];
+                const priorities = ['low', 'medium', 'high', 'urgent'];
+                const statuses = ['reported', 'in_progress', 'resolved'];
+                
+                for (let i = 1; i <= 20; i++) {
+                    sampleReports.push({
+                        id: i,
+                        reference_id: `REP202501${String(i).padStart(3, '0')}`,
+                        issue_type: types[Math.floor(Math.random() * types.length)],
+                        priority: priorities[Math.floor(Math.random() * priorities.length)],
+                        status: statuses[Math.floor(Math.random() * statuses.length)],
+                        description: `Sample description for report ${i}`,
+                        address: `Sample address ${i}`,
+                        name: `User ${i}`,
+                        email: `user${i}@example.com`,
+                        phone: `+1234567${String(i).padStart(3, '0')}`,
+                        created_at: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString()
+                    });
+                }
+                return sampleReports;
+            }
+
+            updateStatCards() {
+                // Filter out resolved and closed reports for active counts
+                const activeReports = this.reports.filter(r => r.status !== 'resolved' && r.status !== 'closed');
+                
+                const stats = {
+                    urgent: activeReports.filter(r => r.priority === 'urgent').length,
+                    high: activeReports.filter(r => r.priority === 'high').length,
+                    total: activeReports.length,
+                    resolved: this.reports.filter(r => r.status === 'resolved').length,
+                    completed: this.reports.filter(r => r.status === 'resolved' || r.status === 'closed').length
+                };
+
+                document.getElementById('urgentCount').textContent = stats.urgent;
+                document.getElementById('highCount').textContent = stats.high;
+                document.getElementById('totalCount').textContent = stats.total;
+                document.getElementById('resolvedCount').textContent = stats.resolved;
+                document.getElementById('completedCount').textContent = stats.completed;
+            }
+
+            updateRecentReportsTable() {
+                const tbody = document.getElementById('recentReportsBody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = '';
+                
+                // Show last 5 active reports (exclude resolved and closed)
+                const recentActiveReports = this.reports
+                    .filter(r => r.status !== 'resolved' && r.status !== 'closed')
+                    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+                    .slice(0, 5);
+
+                if (recentActiveReports.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No active reports available</td></tr>';
+                    return;
+                }
+
+                recentActiveReports.forEach(report => {
+                    const row = this.createReportRow(report, false); // false for recent reports view
+                    tbody.appendChild(row);
+                });
+            }
+
+            createReportRow(report, isAllReports = false) {
+                const row = document.createElement('tr');
+                
+                if (isAllReports) {
+                    // For All Reports table with more columns
+                    row.innerHTML = `
+                        <td>
+                            <a href="#" onclick="viewReportDetail('${report.reference_id}')" class="text-decoration-none">
+                                ${report.reference_id}
+                            </a>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">
+                                ${this.formatIssueType(report.issue_type)}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge ${this.getPriorityBadgeClass(report.priority)}">
+                                ${report.priority.charAt(0).toUpperCase() + report.priority.slice(1)}
+                            </span>
+                        </td>
+                        <td>
+                            ${this.createStatusDropdown(report)}
+                        </td>
+                        <td>
+                            <div style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${report.description}">
+                                ${report.description || 'N/A'}
+                            </div>
+                        </td>
+                        <td>
+                            <div>
+                                <strong>${report.name || 'N/A'}</strong><br>
+                                <small class="text-muted">${report.email || 'No email'}</small>
+                            </div>
+                        </td>
+                        <td>${this.formatDateTime(report.created_at)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewReportDetail('${report.reference_id}')" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    `;
+                } else {
+                    // For Recent Reports table with fewer columns
+                    row.innerHTML = `
+                        <td>
+                            <a href="#" onclick="viewReportDetail('${report.reference_id}')" class="text-decoration-none">
+                                ${report.reference_id}
+                            </a>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">
+                                ${this.formatIssueType(report.issue_type)}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge ${this.getPriorityBadgeClass(report.priority)}">
+                                ${report.priority.charAt(0).toUpperCase() + report.priority.slice(1)}
+                            </span>
+                        </td>
+                        <td>
+                            ${this.createStatusDropdown(report)}
+                        </td>
+                        <td>${this.formatDateTime(report.created_at)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewReportDetail('${report.reference_id}')" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </td>
+                    `;
+                }
+                return row;
+            }
+
+            createCompletedReportRow(report) {
+                const row = document.createElement('tr');
+                
+                // For completed reports - show status as badge instead of dropdown
+                row.innerHTML = `
+                    <td>
+                        <a href="#" onclick="viewReportDetail('${report.reference_id}')" class="text-decoration-none">
+                            ${report.reference_id}
+                        </a>
+                    </td>
+                    <td>
+                        <span class="badge bg-info">
+                            ${this.formatIssueType(report.issue_type)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge ${this.getPriorityBadgeClass(report.priority)}">
+                            ${report.priority.charAt(0).toUpperCase() + report.priority.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge ${this.getStatusBadgeClass(report.status)}">
+                            ${this.formatStatus(report.status)}
+                        </span>
+                        <small class="text-muted d-block">Final Status</small>
+                    </td>
+                    <td>
+                        <div style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${report.description}">
+                            ${report.description || 'N/A'}
+                        </div>
+                    </td>
+                    <td>
+                        <div>
+                            <strong>${report.name || 'N/A'}</strong><br>
+                            <small class="text-muted">${report.email || 'No email'}</small>
+                        </div>
+                    </td>
+                    <td>${this.formatDateTime(report.created_at)}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="viewReportDetail('${report.reference_id}')" title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </td>
+                `;
+                return row;
+            }
+
+            loadActiveReports() {
+                const tbody = document.getElementById('allReportsBody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = '';
+                
+                // Filter to only show active reports (exclude resolved and closed)
+                let filteredReports = this.reports.filter(r => r.status !== 'resolved' && r.status !== 'closed');
+                
+                // Apply filters
+                const statusFilter = document.getElementById('statusFilter')?.value;
+                const priorityFilter = document.getElementById('priorityFilter')?.value;
+                
+                if (statusFilter) {
+                    filteredReports = filteredReports.filter(r => r.status === statusFilter);
+                }
+                if (priorityFilter) {
+                    filteredReports = filteredReports.filter(r => r.priority === priorityFilter);
+                }
+                
+                // Sort by date (newest first)
+                filteredReports.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                
+                if (filteredReports.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No active reports found</td></tr>';
+                    return;
+                }
+                
+                filteredReports.forEach(report => {
+                    const row = this.createReportRow(report, true); // true for all reports view
+                    tbody.appendChild(row);
+                });
+                
+                // Update the table info
+                console.log(`Displaying ${filteredReports.length} active reports`);
+            }
+
+            loadCompletedReports() {
+                const tbody = document.getElementById('completedReportsBody');
+                if (!tbody) return;
+                
+                tbody.innerHTML = '';
+                
+                // Filter to only show completed reports (resolved and closed)
+                let filteredReports = this.reports.filter(r => r.status === 'resolved' || r.status === 'closed');
+                
+                // Apply filters
+                const statusFilter = document.getElementById('completedStatusFilter')?.value;
+                const priorityFilter = document.getElementById('completedPriorityFilter')?.value;
+                
+                if (statusFilter) {
+                    filteredReports = filteredReports.filter(r => r.status === statusFilter);
+                }
+                if (priorityFilter) {
+                    filteredReports = filteredReports.filter(r => r.priority === priorityFilter);
+                }
+                
+                // Sort by date (newest first)
+                filteredReports.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+                
+                if (filteredReports.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No completed reports found</td></tr>';
+                    return;
+                }
+                
+                filteredReports.forEach(report => {
+                    const row = this.createCompletedReportRow(report);
+                    tbody.appendChild(row);
+                });
+                
+                // Update the table info
+                console.log(`Displaying ${filteredReports.length} completed reports`);
+            }
+
+            initializeTables() {
+                // Initialize DataTables if available
+                if (typeof $.fn.DataTable !== 'undefined') {
+                    // Recent reports table
+                    const recentTable = $('#recentReportsTable');
+                    if (recentTable.length && !$.fn.DataTable.isDataTable(recentTable)) {
+                        recentTable.DataTable({
+                            pageLength: 5,
+                            searching: false,
+                            info: false,
+                            ordering: true,
+                            order: [[5, 'desc']]
+                        });
+                    }
+
+                    // All reports table
+                    const allTable = $('#allReportsTable');
+                    if (allTable.length && !$.fn.DataTable.isDataTable(allTable)) {
+                        allTable.DataTable({
+                            pageLength: 25,
+                            searching: true,
+                            info: true,
+                            ordering: true,
+                            order: [[7, 'desc']],
+                            columnDefs: [
+                                { orderable: false, targets: [8] }
+                            ]
+                        });
+                    }
+                }
+            }
+
+            filterReports() {
+                // Simple filtering implementation
+                console.log('Filtering reports...');
+            }
+
+            async loadAnalyticsData() {
+                // Simple analytics implementation
+                console.log('Loading analytics data...');
+            }
+
+            updateLastUpdatedTime() {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                document.getElementById('lastUpdated').textContent = timeString;
+            }
+
+            // Utility methods
+            formatIssueType(type) {
+                return type.split('_').map(word => 
+                    word.charAt(0).toUpperCase() + word.slice(1)
+                ).join(' ');
+            }
+
+            formatStatus(status) {
+                return status.split('_').map(word => 
+                    word.charAt(0).toUpperCase() + word.slice(1)
+                ).join(' ');
+            }
+
+            createStatusDropdown(report) {
+                const statuses = [
+                    { value: 'reported', label: 'Reported' },
+                    { value: 'in_progress', label: 'In Progress' },
+                    { value: 'resolved', label: 'Resolved' },
+                    { value: 'closed', label: 'Closed' }
+                ];
+
+                const isResolved = report.status === 'resolved';
+                const dropdownId = `status_${report.reference_id}`;
+                
+                let options = '';
+                statuses.forEach(status => {
+                    const selected = status.value === report.status ? 'selected' : '';
+                    const disabled = isResolved && status.value !== 'resolved' ? 'disabled' : '';
+                    options += `<option value="${status.value}" ${selected} ${disabled}>${status.label}</option>`;
+                });
+
+                const disabled = isResolved ? 'disabled' : '';
+                const badgeClass = this.getStatusBadgeClass(report.status);
+                
+                return `
+                    <select class="form-select form-select-sm status-dropdown ${badgeClass}" 
+                            id="${dropdownId}" 
+                            ${disabled}
+                            onchange="changeReportStatus('${report.reference_id}', this.value)"
+                            style="min-width: 120px; font-size: 0.8rem;">
+                        ${options}
+                    </select>
+                    ${isResolved ? '<small class="text-muted d-block">Status locked</small>' : ''}
+                `;
+            }
+
+            formatDateTime(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            }
+
+            getPriorityBadgeClass(priority) {
+                const classes = {
+                    urgent: 'bg-danger',
+                    high: 'bg-warning text-dark',
+                    medium: 'bg-info',
+                    low: 'bg-success'
+                };
+                return classes[priority] || 'bg-secondary';
+            }
+
+            getStatusBadgeClass(status) {
+                const classes = {
+                    reported: 'bg-primary',
+                    in_progress: 'bg-warning text-dark',
+                    resolved: 'bg-success',
+                    closed: 'bg-secondary'
+                };
+                return classes[status] || 'bg-light text-dark';
+            }
+
+            showAlert(type, message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+                alertDiv.style.top = '20px';
+                alertDiv.style.right = '20px';
+                alertDiv.style.zIndex = '9999';
+                alertDiv.style.maxWidth = '400px';
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(alertDiv);
+                
+                setTimeout(() => {
+                    if (alertDiv.parentNode) {
+                        alertDiv.remove();
+                    }
+                }, 4000);
+            }
+
+            async refreshData() {
+                try {
+                    console.log('Manual refresh triggered');
+                    await this.loadReports();
+                    this.updateLastUpdatedTime();
+                    this.showAlert('success', 'Data refreshed successfully!');
+                } catch (error) {
+                    console.error('Failed to refresh data:', error);
+                    this.showAlert('danger', 'Failed to refresh data.');
+                }
+            }
+
+            // Fix the filtering functionality
+            filterReports() {
+                // Legacy function - redirect to appropriate filter
+                if (this.currentSection === 'reports') {
+                    this.filterActiveReports();
+                } else if (this.currentSection === 'completed') {
+                    this.filterCompletedReports();
+                }
+            }
+
+            filterActiveReports() {
+                this.loadActiveReports();
+            }
+
+            filterCompletedReports() {
+                this.loadCompletedReports();
+            }
+
+            // Add a capitalize utility method
+            capitalize(str) {
+                return str.charAt(0).toUpperCase() + str.slice(1);
+            }
+        }
+
+        // Global functions
+        function viewReportDetail(referenceId) {
+            const report = dashboard.reports.find(r => r.reference_id === referenceId);
+            const modal = new bootstrap.Modal(document.getElementById('reportDetailModal'));
+            
+            if (report) {
+                document.getElementById('reportDetailContent').innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">Report Information</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>Reference:</strong></td><td>${report.reference_id}</td></tr>
+                                <tr><td><strong>Type:</strong></td><td>${dashboard.formatIssueType(report.issue_type)}</td></tr>
+                                <tr><td><strong>Priority:</strong></td><td><span class="badge ${dashboard.getPriorityBadgeClass(report.priority)}">${dashboard.capitalize(report.priority)}</span></td></tr>
+                                <tr><td><strong>Status:</strong></td><td>${dashboard.createStatusDropdown(report)}</td></tr>
+                                <tr><td><strong>Submitted:</strong></td><td>${dashboard.formatDateTime(report.created_at)}</td></tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">Contact Information</h6>
+                            <table class="table table-sm">
+                                <tr><td><strong>Name:</strong></td><td>${report.name || 'N/A'}</td></tr>
+                                <tr><td><strong>Email:</strong></td><td>${report.email || 'N/A'}</td></tr>
+                                <tr><td><strong>Phone:</strong></td><td>${report.phone || 'N/A'}</td></tr>
+                                <tr><td><strong>Address:</strong></td><td>${report.address || 'N/A'}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h6 class="text-primary mb-3">Description</h6>
+                            <div class="bg-light p-3 rounded">
+                                <p class="mb-0">${report.description}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('reportDetailContent').innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h5>Report Not Found</h5>
+                        <p>The report with reference ${referenceId} could not be found.</p>
+                    </div>
+                `;
+            }
+            
+            modal.show();
+        }
+
+        function updateReportStatus(referenceId, newStatus) {
+            const report = dashboard.reports.find(r => r.reference_id === referenceId);
+            if (report) {
+                report.status = newStatus;
+                dashboard.updateStatCards();
+                dashboard.updateRecentReportsTable();
+                if (dashboard.currentSection === 'reports') {
+                    dashboard.loadAllReports();
+                }
+                dashboard.showAlert('success', `Report ${referenceId} status updated to ${dashboard.formatStatus(newStatus)}`);
+            }
+        }
+
+        // New function to handle dropdown status changes
+        async function changeReportStatus(referenceId, newStatus) {
+            const report = dashboard.reports.find(r => r.reference_id === referenceId);
+            if (!report) {
+                dashboard.showAlert('error', 'Report not found');
+                return;
+            }
+
+            const oldStatus = report.status;
+            
+            // Don't make API call if status hasn't changed
+            if (oldStatus === newStatus) {
+                return;
+            }
+
+            // Show confirmation for resolved status
+            if (newStatus === 'resolved') {
+                if (!confirm('Are you sure you want to mark this report as RESOLVED? This action cannot be undone.')) {
+                    // Reset dropdown to original value
+                    document.getElementById(`status_${referenceId}`).value = oldStatus;
+                    return;
+                }
+            }
+
+            try {
+                // Show loading state
+                const dropdown = document.getElementById(`status_${referenceId}`);
+                dropdown.disabled = true;
+                dropdown.style.opacity = '0.6';
+                
+                // Make API call to update status
+                const response = await fetch('update_report_status.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({
+                        reference_id: referenceId,
+                        new_status: newStatus,
+                        admin_notes: `Status updated by admin from ${oldStatus} to ${newStatus}`
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Update local report data
+                    report.status = newStatus;
+                    if (result.data) {
+                        // Update with full report data from server if available
+                        Object.assign(report, result.data);
+                    }
+
+                    // Update UI
+                    dashboard.updateStatCards();
+                    dashboard.updateRecentReportsTable();
+                    if (dashboard.currentSection === 'reports') {
+                        dashboard.loadActiveReports();
+                    } else if (dashboard.currentSection === 'completed') {
+                        dashboard.loadCompletedReports();
+                    }
+
+                    // Show success message
+                    dashboard.showAlert('success', result.message || `Status updated to ${dashboard.formatStatus(newStatus)}`);
+                    
+                    // If status is resolved, disable the dropdown
+                    if (newStatus === 'resolved') {
+                        dropdown.disabled = true;
+                        dropdown.parentNode.innerHTML += '<small class="text-muted d-block">Status locked</small>';
+                    }
+                } else {
+                    throw new Error(result.message || 'Failed to update status');
+                }
+            } catch (error) {
+                console.error('Error updating status:', error);
+                
+                // Check if it's an authentication error
+                if (error.message && error.message.includes('Unauthorized access')) {
+                    dashboard.showAlert('danger', 'Session expired. Please login again.');
+                    setTimeout(() => {
+                        window.location.href = '../login.html';
+                    }, 2000);
+                } else {
+                    dashboard.showAlert('danger', error.message || 'Failed to update status. Please try again.');
+                }
+                
+                // Reset dropdown to original value on error
+                const dropdown = document.getElementById(`status_${referenceId}`);
+                dropdown.value = oldStatus;
+            } finally {
+                // Reset loading state
+                const dropdown = document.getElementById(`status_${referenceId}`);
+                if (dropdown && newStatus !== 'resolved') {
+                    dropdown.disabled = false;
+                    dropdown.style.opacity = '1';
+                }
+            }
+        }
+
+        function editReport(referenceId) {
+            dashboard.showAlert('info', `Edit functionality for ${referenceId} will be implemented`);
+        }
+
+        function refreshData() {
+            dashboard.refreshData();
+        }
+
+        function showAllReports() {
+            dashboard.switchSection('reports');
+        }
+
+        function showActiveReports() {
+            dashboard.switchSection('reports');
+        }
+
+        function showCompletedReports() {
+            dashboard.switchSection('completed');
+        }
+
+        function saveSettings() {
+            // Get the selected refresh interval
+            const refreshInterval = document.getElementById('refreshInterval')?.value;
+            if (refreshInterval && dashboard) {
+                dashboard.stopAutoRefresh();
+                if (refreshInterval !== '0') {
+                    dashboard.autoRefreshInterval = setInterval(() => {
+                        console.log('Auto-refreshing dashboard data...');
+                        dashboard.loadReports();
+                        dashboard.updateLastUpdatedTime();
+                    }, parseInt(refreshInterval) * 1000);
+                }
+            }
+            dashboard.showAlert('success', 'Settings saved successfully!');
+        }
+
+        function testConnection() {
+            fetch('get_reports.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        dashboard.showAlert('success', 'Database connection test successful!');
+                    } else {
+                        dashboard.showAlert('warning', 'Database connection test failed - using sample data');
+                    }
+                })
+                .catch(error => {
+                    dashboard.showAlert('danger', 'Database connection test failed');
+                });
+        }
+
+        
+
+        // Initialize dashboard
+        let dashboard;
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check session first before initializing dashboard
+            checkSessionStatus().then(isAuthenticated => {
+                if (isAuthenticated) {
+                    dashboard = new SimpleDashboard();
+                    
+                    // Add createStatusDropdown as a global function for modal usage
+                    dashboard.createStatusDropdown = function(report) {
+                        const statuses = [
+                            { value: 'reported', label: 'Reported' },
+                            { value: 'in_progress', label: 'In Progress' },
+                            { value: 'resolved', label: 'Resolved' },
+                            { value: 'closed', label: 'Closed' }
+                        ];
+
+                        const isResolved = report.status === 'resolved';
+                        const dropdownId = `status_${report.reference_id}`;
+                        
+                        let options = '';
+                        statuses.forEach(status => {
+                            const selected = status.value === report.status ? 'selected' : '';
+                            const disabled = isResolved && status.value !== 'resolved' ? 'disabled' : '';
+                            options += `<option value="${status.value}" ${selected} ${disabled}>${status.label}</option>`;
+                        });
+
+                        const disabled = isResolved ? 'disabled' : '';
+                        const badgeClass = this.getStatusBadgeClass(report.status);
+                        
+                        return `
+                            <select class="form-select form-select-sm status-dropdown ${badgeClass}" 
+                                    id="${dropdownId}" 
+                                    ${disabled}
+                                    onchange="changeReportStatus('${report.reference_id}', this.value)"
+                                    style="min-width: 120px; font-size: 0.8rem;">
+                                ${options}
+                            </select>
+                            ${isResolved ? '<small class="text-muted d-block">Status locked</small>' : ''}
+                        `;
+                    };
+                } else {
+                    // Redirect to login if not authenticated
+                    showAuthError();
+                }
+            }).catch(error => {
+                console.error('Session check failed:', error);
+                showAuthError();
+            });
+        });
+
+        // Check if user is authenticated
+        async function checkSessionStatus() {
+            try {
+                const response = await fetch('check_session.php', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                return result.authenticated;
+            } catch (error) {
+                console.error('Session check error:', error);
+                return false;
+            }
+        }
+
+        // Show authentication error and redirect to login
+        function showAuthError() {
+            document.body.innerHTML = `
+                <div class="container-fluid vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="card text-center" style="max-width: 400px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                        <div class="card-body p-4">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                            <h4 class="text-danger mb-3">Unauthorized Access</h4>
+                            <p class="text-muted mb-4">Please login as admin to access the dashboard.</p>
+                            <a href="../login.html" class="btn btn-primary">
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                Go to Login
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
