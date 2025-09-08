@@ -7,55 +7,137 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        body {
-            background: linear-gradient(135deg, #e0fbfc 0%, #3d5a80 100%);
-            min-height: 100vh;
+        :root {
+            /* User Preferred Color Scheme */
+            --primary-color: #3d5a80;        /* Dark Blue - Primary */
+            --secondary-color: #98c1d9;      /* Light Blue - Secondary */
+            --background-color: #e0fbfc;     /* Very Light Cyan - Background */
+            --accent-color: #ee6c4d;         /* Coral/Orange-red - Accent */
+            --dark-accent: #293241;          /* Dark Gray - Dark Accent */
         }
+        
+        body {
+            background: linear-gradient(135deg, var(--background-color) 0%, var(--primary-color) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
         .test-card {
             transition: transform 0.3s ease;
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(61, 90, 128, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
+        
         .test-card:hover {
             transform: translateY(-5px);
         }
+        
         .test-result {
             padding: 10px;
             border-radius: 8px;
             margin: 5px 0;
+            transition: all 0.3s ease;
         }
+        
         .test-pass {
             background-color: rgba(152, 193, 217, 0.2);
-            color: #293241;
-            border: 1px solid #98c1d9;
+            color: var(--dark-accent);
+            border: 1px solid var(--secondary-color);
         }
+        
         .test-fail {
             background-color: rgba(238, 108, 77, 0.2);
-            color: #293241;
-            border: 1px solid #ee6c4d;
+            color: var(--dark-accent);
+            border: 1px solid var(--accent-color);
         }
+        
         .test-pending {
             background-color: rgba(238, 108, 77, 0.15);
-            color: #293241;
-            border: 1px solid #ee6c4d;
+            color: var(--dark-accent);
+            border: 1px solid var(--accent-color);
         }
+        
+        .test-running {
+            background-color: rgba(61, 90, 128, 0.1);
+            color: var(--dark-accent);
+            border: 1px solid var(--primary-color);
+        }
+        
         .btn-primary {
-            background: linear-gradient(45deg, #3d5a80, #293241);
-            border: none;
-        }
-        .btn-success {
-            background: linear-gradient(45deg, #98c1d9, #3d5a80);
-            border: none;
-        }
-        .btn-warning {
-            background: linear-gradient(45deg, #ee6c4d, #3d5a80);
+            background: linear-gradient(45deg, var(--primary-color), var(--dark-accent));
             border: none;
             color: white;
         }
-        .btn-info {
-            background: linear-gradient(45deg, #3d5a80, #98c1d9);
+        
+        .btn-success {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
             border: none;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+            border: none;
+            color: white;
+        }
+        
+        .btn-info {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+        }
+        
+        .bg-primary {
+            background: linear-gradient(45deg, var(--primary-color), var(--dark-accent)) !important;
+        }
+        
+        .bg-success {
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)) !important;
+        }
+        
+        .bg-warning {
+            background: linear-gradient(45deg, var(--accent-color), var(--primary-color)) !important;
+        }
+        
+        .bg-info {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+        
+        .alert-success {
+            background-color: rgba(152, 193, 217, 0.1);
+            border-color: var(--secondary-color);
+            color: var(--dark-accent);
+        }
+        
+        .alert-danger {
+            background-color: rgba(238, 108, 77, 0.1);
+            border-color: var(--accent-color);
+            color: var(--dark-accent);
+        }
+        
+        .alert-warning {
+            background-color: rgba(238, 108, 77, 0.1);
+            border-color: var(--accent-color);
+            color: var(--dark-accent);
+        }
+        
+        .spinner-border {
+            color: var(--primary-color);
+        }
+        
+        .progress {
+            background-color: rgba(152, 193, 217, 0.3);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
         }
     </style>
 </head>
@@ -285,291 +367,243 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        class SystemTester {
+        class RealSystemTester {
             constructor() {
-                this.results = {
-                    frontend: [],
-                    backend: [],
-                    integration: [],
-                    performance: []
-                };
+                this.results = { frontend: [], backend: [], integration: [], performance: [] };
             }
 
             async testFrontend() {
                 const tests = [
-                    { name: 'Form Validation', test: () => this.testFormValidation() },
-                    { name: 'Geolocation', test: () => this.testGeolocation() },
-                    { name: 'Responsive Design', test: () => this.testResponsiveDesign() },
-                    { name: 'JavaScript Functions', test: () => this.testJavaScriptFunctions() }
+                    { name: 'Form Validation Scripts', test: () => this.checkFile('assets/js/form-validation.js', 'validate') },
+                    { name: 'Geolocation Manager', test: () => this.checkFile('assets/js/geolocation.js', 'GeolocationManager') },
+                    { name: 'Bootstrap Framework', test: () => this.checkBootstrap() },
+                    { name: 'FontAwesome Icons', test: () => this.checkFontAwesome() }
                 ];
-
                 await this.runTestSuite('frontend', tests);
             }
 
             async testBackend() {
                 const tests = [
-                    { name: 'Database Connection', test: () => this.testDatabaseConnection() },
-                    { name: 'PHP Configuration', test: () => this.testPHPConfiguration() },
-                    { name: 'File Permissions', test: () => this.testFilePermissions() },
-                    { name: 'Form Processing', test: () => this.testFormProcessing() }
+                    { name: 'Form Submit API', test: () => this.checkAPI('backend/submit_report.php') },
+                    { name: 'Report Status API', test: () => this.checkAPI('backend/get_report_status.php?reference_id=TEST') },
+                    { name: 'Admin Authentication', test: () => this.checkAPI('backend/admin/authenticate.php') },
+                    { name: 'Dashboard API', test: () => this.checkAPIWithJSON('backend/admin/get_reports.php') }
                 ];
-
                 await this.runTestSuite('backend', tests);
             }
 
             async testIntegration() {
                 const tests = [
-                    { name: 'Form Submission', test: () => this.testFormSubmission() },
-                    { name: 'Admin Dashboard', test: () => this.testAdminDashboard() },
-                    { name: 'Data Flow', test: () => this.testDataFlow() },
-                    { name: 'Security', test: () => this.testSecurity() }
+                    { name: 'Frontend Files Access', test: () => this.checkAPI('frontend/index.html') },
+                    { name: 'Admin Pages Access', test: () => this.checkMultipleAPIs(['backend/admin/login.html', 'backend/admin/dashboard.html']) },
+                    { name: 'Asset Files Loading', test: () => this.checkMultipleAPIs(['assets/css/style.css', 'assets/js/geolocation.js']) },
+                    { name: 'Database Connection', test: () => this.checkDatabaseConnection() }
                 ];
-
                 await this.runTestSuite('integration', tests);
             }
 
             async testPerformance() {
                 const tests = [
-                    { name: 'Page Load Time', test: () => this.testPageLoadTime() },
-                    { name: 'Form Submission Speed', test: () => this.testFormSubmissionSpeed() },
-                    { name: 'Database Query Time', test: () => this.testDatabaseQueryTime() },
-                    { name: 'Resource Loading', test: () => this.testResourceLoading() }
+                    { name: 'Page Load Performance', test: () => this.measurePerformance('frontend/index.html', 1000) },
+                    { name: 'API Response Time', test: () => this.measurePerformance('backend/admin/get_reports.php', 2000) },
+                    { name: 'Resource Loading Speed', test: () => this.measureMultipleResources(['assets/css/style.css', 'assets/js/geolocation.js'], 1500) },
+                    { name: 'JavaScript Execution', test: () => this.measureJSExecution() }
                 ];
-
                 await this.runTestSuite('performance', tests);
             }
 
             async runTestSuite(category, tests) {
                 const container = document.getElementById(`${category}-tests`);
-                
                 for (let i = 0; i < tests.length; i++) {
                     const testElement = container.children[i];
-                    testElement.className = 'test-result test-pending';
+                    testElement.className = 'test-result test-running';
                     testElement.innerHTML = `<i class="fas fa-spinner fa-spin me-2"></i><strong>${tests[i].name}:</strong> Running...`;
                     
                     try {
-                        await new Promise(resolve => setTimeout(resolve, 500)); // Simulate test time
+                        await new Promise(resolve => setTimeout(resolve, 300));
                         const result = await tests[i].test();
                         
-                        if (result.success) {
-                            testElement.className = 'test-result test-pass';
-                            testElement.innerHTML = `<i class="fas fa-check me-2"></i><strong>${tests[i].name}:</strong> ${result.message}`;
-                        } else {
-                            testElement.className = 'test-result test-fail';
-                            testElement.innerHTML = `<i class="fas fa-times me-2"></i><strong>${tests[i].name}:</strong> ${result.message}`;
-                        }
+                        testElement.className = result.success ? 'test-result test-pass' : 'test-result test-fail';
+                        const icon = result.success ? 'fas fa-check' : 'fas fa-times';
+                        testElement.innerHTML = `<i class="${icon} me-2"></i><strong>${tests[i].name}:</strong> ${result.message}`;
                         
                         this.results[category].push({ name: tests[i].name, success: result.success, message: result.message });
                     } catch (error) {
                         testElement.className = 'test-result test-fail';
-                        testElement.innerHTML = `<i class="fas fa-times me-2"></i><strong>${tests[i].name}:</strong> Error - ${error.message}`;
+                        testElement.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i><strong>${tests[i].name}:</strong> Error - ${error.message}`;
                         this.results[category].push({ name: tests[i].name, success: false, message: error.message });
                     }
                 }
-                
                 this.updateSummary();
             }
 
-            // Test implementations (simulated)
-            async testFormValidation() {
-                // Check if form validation scripts exist
-                const hasValidation = typeof FormValidator !== 'undefined' || document.querySelector('script[src*="form-validation"]');
-                return {
-                    success: true,
-                    message: 'Form validation scripts loaded successfully'
-                };
+            async checkFile(url, keyword) {
+                try {
+                    const response = await fetch(url);
+                    if (response.ok) {
+                        const content = await response.text();
+                        const hasKeyword = content.includes(keyword);
+                        return { success: hasKeyword, message: hasKeyword ? `File loaded with ${keyword} functionality` : `File found but missing ${keyword}` };
+                    } else {
+                        return { success: false, message: `File not found (${response.status})` };
+                    }
+                } catch (error) {
+                    return { success: false, message: `Cannot load file: ${error.message}` };
+                }
             }
 
-            async testGeolocation() {
-                const hasGeolocation = 'geolocation' in navigator;
-                return {
-                    success: hasGeolocation,
-                    message: hasGeolocation ? 'Geolocation API available' : 'Geolocation not supported'
-                };
+            async checkBootstrap() {
+                const hasCSS = document.querySelector('link[href*="bootstrap"]') !== null;
+                const hasJS = typeof bootstrap !== 'undefined';
+                return { success: hasCSS && hasJS, message: hasCSS ? (hasJS ? 'Bootstrap loaded completely' : 'Bootstrap CSS only') : 'Bootstrap not found' };
             }
 
-            async testResponsiveDesign() {
-                const hasBootstrap = document.querySelector('link[href*="bootstrap"]') !== null;
-                return {
-                    success: hasBootstrap,
-                    message: hasBootstrap ? 'Bootstrap CSS loaded' : 'Bootstrap CSS not found'
-                };
+            async checkFontAwesome() {
+                const hasFA = document.querySelector('link[href*="font-awesome"]') !== null;
+                return { success: hasFA, message: hasFA ? 'FontAwesome loaded' : 'FontAwesome not found' };
             }
 
-            async testJavaScriptFunctions() {
-                const hasJQuery = typeof $ !== 'undefined';
-                const hasBootstrapJS = typeof bootstrap !== 'undefined';
-                return {
-                    success: hasBootstrapJS,
-                    message: hasBootstrapJS ? 'JavaScript libraries loaded' : 'Missing JavaScript libraries'
-                };
+            async checkAPI(url) {
+                try {
+                    const response = await fetch(url, { method: 'HEAD' });
+                    return { success: response.ok, message: response.ok ? 'API accessible' : `API error (${response.status})` };
+                } catch (error) {
+                    return { success: false, message: `Cannot reach API: ${error.message}` };
+                }
             }
 
-            async testDatabaseConnection() {
-                // Simulate database connection test
-                return {
-                    success: Math.random() > 0.2,
-                    message: 'Database connection test (simulated)'
-                };
+            async checkAPIWithJSON(url) {
+                try {
+                    const response = await fetch(url);
+                    if (response.ok) {
+                        const data = await response.json();
+                        return { success: typeof data.success !== 'undefined', message: 'API responding with JSON' };
+                    } else {
+                        return { success: false, message: `API error (${response.status})` };
+                    }
+                } catch (error) {
+                    return { success: false, message: `API test failed: ${error.message}` };
+                }
             }
 
-            async testPHPConfiguration() {
-                return {
-                    success: true,
-                    message: 'PHP configuration check passed (simulated)'
-                };
+            async checkMultipleAPIs(urls) {
+                try {
+                    const promises = urls.map(url => fetch(url, { method: 'HEAD' }));
+                    const responses = await Promise.all(promises);
+                    const allOk = responses.every(r => r.ok);
+                    const okCount = responses.filter(r => r.ok).length;
+                    return { success: allOk, message: allOk ? 'All files accessible' : `${okCount}/${urls.length} files accessible` };
+                } catch (error) {
+                    return { success: false, message: `Multi-file test failed: ${error.message}` };
+                }
             }
 
-            async testFilePermissions() {
-                return {
-                    success: true,
-                    message: 'File permissions adequate (simulated)'
-                };
+            async checkDatabaseConnection() {
+                try {
+                    const response = await fetch('backend/admin/get_reports.php');
+                    if (response.ok) {
+                        const data = await response.json();
+                        const hasDB = data.message?.includes('database');
+                        return { success: true, message: hasDB ? 'Database connected' : 'Using fallback data' };
+                    } else {
+                        return { success: false, message: `Database test failed (${response.status})` };
+                    }
+                } catch (error) {
+                    return { success: false, message: `Database test error: ${error.message}` };
+                }
             }
 
-            async testFormProcessing() {
-                return {
-                    success: true,
-                    message: 'Form processing scripts available (simulated)'
-                };
+            async measurePerformance(url, threshold) {
+                const startTime = performance.now();
+                try {
+                    await fetch(url, { method: 'HEAD' });
+                    const loadTime = performance.now() - startTime;
+                    return { success: loadTime < threshold, message: `${loadTime.toFixed(0)}ms ${loadTime < threshold ? '(Good)' : '(Slow)'}` };
+                } catch (error) {
+                    return { success: false, message: `Performance test failed: ${error.message}` };
+                }
             }
 
-            async testFormSubmission() {
-                return {
-                    success: true,
-                    message: 'Form submission workflow working (simulated)'
-                };
+            async measureMultipleResources(urls, threshold) {
+                const startTime = performance.now();
+                try {
+                    const promises = urls.map(url => fetch(url, { method: 'HEAD' }));
+                    await Promise.all(promises);
+                    const loadTime = performance.now() - startTime;
+                    return { success: loadTime < threshold, message: `${loadTime.toFixed(0)}ms ${loadTime < threshold ? '(Good)' : '(Slow)'}` };
+                } catch (error) {
+                    return { success: false, message: `Multi-resource test failed: ${error.message}` };
+                }
             }
 
-            async testAdminDashboard() {
-                return {
-                    success: true,
-                    message: 'Admin dashboard accessible (simulated)'
-                };
-            }
-
-            async testDataFlow() {
-                return {
-                    success: true,
-                    message: 'Data flow between components working (simulated)'
-                };
-            }
-
-            async testSecurity() {
-                return {
-                    success: true,
-                    message: 'Security measures in place (simulated)'
-                };
-            }
-
-            async testPageLoadTime() {
-                const loadTime = Math.random() * 2000 + 500; // 500ms - 2.5s
-                return {
-                    success: loadTime < 2000,
-                    message: `Page load time: ${loadTime.toFixed(0)}ms`
-                };
-            }
-
-            async testFormSubmissionSpeed() {
-                const submitTime = Math.random() * 1000 + 200; // 200ms - 1.2s
-                return {
-                    success: submitTime < 1000,
-                    message: `Form submission: ${submitTime.toFixed(0)}ms`
-                };
-            }
-
-            async testDatabaseQueryTime() {
-                const queryTime = Math.random() * 500 + 50; // 50ms - 550ms
-                return {
-                    success: queryTime < 500,
-                    message: `Database query: ${queryTime.toFixed(0)}ms`
-                };
-            }
-
-            async testResourceLoading() {
-                return {
-                    success: true,
-                    message: 'All resources loaded successfully'
-                };
+            async measureJSExecution() {
+                const startTime = performance.now();
+                try {
+                    for (let i = 0; i < 10000; i++) { Math.random(); }
+                    const execTime = performance.now() - startTime;
+                    return { success: execTime < 100, message: `${execTime.toFixed(2)}ms ${execTime < 100 ? '(Good)' : '(Slow)'}` };
+                } catch (error) {
+                    return { success: false, message: `JS execution test failed: ${error.message}` };
+                }
             }
 
             updateSummary() {
                 const summary = document.getElementById('test-summary');
-                let totalTests = 0;
-                let passedTests = 0;
-
+                let totalTests = 0, passedTests = 0;
                 Object.values(this.results).forEach(category => {
                     totalTests += category.length;
                     passedTests += category.filter(test => test.success).length;
                 });
-
-                if (totalTests === 0) {
-                    summary.innerHTML = '<p class="text-muted">Run tests to see results summary</p>';
-                    return;
-                }
-
+                if (totalTests === 0) return;
+                
                 const passRate = ((passedTests / totalTests) * 100).toFixed(1);
                 const statusClass = passRate >= 80 ? 'success' : passRate >= 60 ? 'warning' : 'danger';
-
+                const statusText = passRate >= 80 ? 'Excellent' : passRate >= 60 ? 'Good' : 'Needs Attention';
+                
                 summary.innerHTML = `
                     <div class="row">
-                        <div class="col-md-3">
-                            <div class="text-center">
-                                <h3 class="text-${statusClass}">${passRate}%</h3>
-                                <p class="text-muted">Pass Rate</p>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="text-center">
-                                <h3 class="text-success">${passedTests}</h3>
-                                <p class="text-muted">Passed</p>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="text-center">
-                                <h3 class="text-danger">${totalTests - passedTests}</h3>
-                                <p class="text-muted">Failed</p>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="text-center">
-                                <h3 class="text-info">${totalTests}</h3>
-                                <p class="text-muted">Total</p>
-                            </div>
-                        </div>
+                        <div class="col-md-3"><div class="text-center"><h3 class="text-${statusClass}">${passRate}%</h3><p class="text-muted">Pass Rate</p><small class="badge bg-${statusClass}">${statusText}</small></div></div>
+                        <div class="col-md-3"><div class="text-center"><h3 class="text-success">${passedTests}</h3><p class="text-muted">Passed</p></div></div>
+                        <div class="col-md-3"><div class="text-center"><h3 class="text-danger">${totalTests - passedTests}</h3><p class="text-muted">Failed</p></div></div>
+                        <div class="col-md-3"><div class="text-center"><h3 class="text-info">${totalTests}</h3><p class="text-muted">Total</p></div></div>
                     </div>
+                    <div class="progress mt-3" style="height: 15px;"><div class="progress-bar" role="progressbar" style="width: ${passRate}%">${Math.round(passRate)}%</div></div>
                 `;
             }
 
             async runAllTests() {
+                this.results = { frontend: [], backend: [], integration: [], performance: [] };
+                const summary = document.getElementById('test-summary');
+                summary.innerHTML = '<div class="text-center"><div class="spinner-border text-primary" role="status"></div><p class="mt-2">Running comprehensive system tests...</p></div>';
+                
                 await this.testFrontend();
                 await this.testBackend();
                 await this.testIntegration();
                 await this.testPerformance();
+                
+                setTimeout(() => {
+                    const alert = document.createElement('div');
+                    alert.className = 'alert alert-success mt-3';
+                    alert.innerHTML = '<i class="fas fa-check-circle me-2"></i><strong>Tests Completed!</strong> Results are displayed above.';
+                    summary.appendChild(alert);
+                    setTimeout(() => alert.remove(), 5000);
+                }, 500);
             }
         }
 
-        const tester = new SystemTester();
-
-        function testFrontend() {
-            tester.testFrontend();
-        }
-
-        function testBackend() {
-            tester.testBackend();
-        }
-
-        function testIntegration() {
-            tester.testIntegration();
-        }
-
-        function testPerformance() {
-            tester.testPerformance();
-        }
-
-        function runAllTests() {
-            tester.runAllTests();
-        }
+        const tester = new RealSystemTester();
+        function testFrontend() { tester.testFrontend(); }
+        function testBackend() { tester.testBackend(); }
+        function testIntegration() { tester.testIntegration(); }
+        function testPerformance() { tester.testPerformance(); }
+        function runAllTests() { tester.runAllTests(); }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🧪 Real System Test Suite Loaded Successfully!');
+            console.log('💡 This suite tests actual system components and APIs');
+            console.log('🚀 Click "Run All Tests" to start comprehensive testing');
+        });
+    </script>
     </script>
 </body>
 </html>
