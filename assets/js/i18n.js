@@ -8,11 +8,9 @@ class InternationalizationManager {
         this.currentLanguage = 'en';
         this.translations = {};
         this.supportedLanguages = {
-            'en': { name: 'English', flag: '🇺🇸', direction: 'ltr' },
+            'en': { name: 'English', flag: '🇬🇧', direction: 'ltr' },
             'hi': { name: 'हिंदी', flag: '🇮🇳', direction: 'ltr' },
-            'es': { name: 'Español', flag: '🇪🇸', direction: 'ltr' },
-            'fr': { name: 'Français', flag: '🇫🇷', direction: 'ltr' },
-            'ar': { name: 'العربية', flag: '🇸🇦', direction: 'rtl' }
+            'gu': { name: 'ગુજરાતી', flag: '🇮🇳', direction: 'ltr' }
         };
         this.init();
     }
@@ -36,8 +34,8 @@ class InternationalizationManager {
                 'nav.dashboard': 'Dashboard',
                 'nav.reports': 'Active Reports',
                 'nav.completed': 'Completed Reports',
-                'nav.users': 'User Management',
-                'nav.settings': 'Settings',
+                'nav.map': 'Interactive Map',
+                'nav.analytics': 'Predictive Analytics',
                 'nav.logout': 'Logout',
 
                 // Form Labels
@@ -79,15 +77,14 @@ class InternationalizationManager {
                 'message.loading': 'Loading...',
                 'message.submitting': 'Submitting...',
 
-                // Map
+                // Map & Analytics
                 'map.markers': 'Individual Markers',
                 'map.cluster': 'Clustered View',
                 'map.heatmap': 'Heatmap View',
                 'map.analysis': 'Analysis',
-                'map.density': 'Density Analysis',
-                'map.distance': 'Distance Analysis',
-                'map.trends': 'Trend Analysis',
-                'map.export': 'Export Data'
+                'analytics.title': 'Predictive Analytics',
+                'analytics.maintenance': 'Maintenance Planning',
+                'analytics.prediction': 'Equipment Failure Prediction'
             },
 
             hi: {
@@ -153,46 +150,66 @@ class InternationalizationManager {
                 'map.export': 'डेटा एक्सपोर्ट'
             },
 
-            es: {
-                // Spanish translations
-                'site.title': 'Sistema de Retroalimentación Pública',
-                'site.subtitle': 'Reporta problemas eléctricos y sugiere mejoras para tu comunidad',
-                'nav.checkReport': 'Verificar Mi Reporte',
-                'nav.adminAccess': 'Acceso Administrador',
-                'form.title': 'Enviar Tu Reporte',
-                'form.issueType': 'Tipo de Problema',
-                'form.submit': 'Enviar Reporte',
-                'issue.power_outage': '⚡ Corte de Energía',
-                'priority.urgent': 'Urgente',
-                'message.success': 'Reporte Enviado Exitosamente'
-            },
+            gu: {
+                // Header & Navigation (Gujarati)
+                'site.title': 'સાર્વજનિક ફીડબૅક સિસ્ટમ',
+                'site.subtitle': 'વીજળીની સમસ્યાઓની રિપોર્ટ કરો અને તમારા સમુદાય માટે સુધારાનો સુઝાવ આપો',
+                'nav.checkReport': 'મારી રિપોર્ટ જુઓ',
+                'nav.adminAccess': 'એડમિન એક્સેસ',
+                'nav.dashboard': 'ડૅશબોર્ડ',
+                'nav.reports': 'સક્રિય રિપોર્ટ્સ',
+                'nav.completed': 'પૂર્ણ રિપોર્ટ્સ',
+                'nav.map': 'ઇન્ટરૅક્ટિવ મૅપ',
+                'nav.analytics': 'ભવિષ્યવાણી વિશ્લેષણ',
+                'nav.logout': 'લોગઆઉટ',
 
-            fr: {
-                // French translations
-                'site.title': 'Système de Retour Public',
-                'site.subtitle': 'Signaler les problèmes électriques et suggérer des améliorations pour votre communauté',
-                'nav.checkReport': 'Vérifier Mon Rapport',
-                'nav.adminAccess': 'Accès Administrateur',
-                'form.title': 'Soumettre Votre Rapport',
-                'form.issueType': 'Type de Problème',
-                'form.submit': 'Soumettre le Rapport',
-                'issue.power_outage': '⚡ Panne de Courant',
-                'priority.urgent': 'Urgent',
-                'message.success': 'Rapport Soumis avec Succès'
-            },
+                // Form Labels (Gujarati)
+                'form.title': 'તમારી રિપોર્ટ જમા કરો',
+                'form.issueType': 'સમસ્યાનો પ્રકાર',
+                'form.priority': 'પ્રાથમિકતા પટ્ટી',
+                'form.description': 'સમસ્યાનું વર્ણન',
+                'form.location': 'સ્થણની માહિતી',
+                'form.contact': 'સંપર્ક માહિતી',
+                'form.photos': 'ફોટો (વૈકલ્પિક)',
+                'form.notifications': 'આ સમસ્યા વિશે મને ઇમેલ અપડેટ પાઠવો',
+                'form.submit': 'રિપોર્ટ જમા કરો',
+                'form.clear': 'ફોર્મ સાફ કરો',
 
-            ar: {
-                // Arabic translations
-                'site.title': 'نظام التغذية الراجعة العامة',
-                'site.subtitle': 'الإبلاغ عن مشاكل الكهرباء واقتراح تحسينات لمجتمعك',
-                'nav.checkReport': 'فحص تقريري',
-                'nav.adminAccess': 'دخول المشرف',
-                'form.title': 'إرسال تقريرك',
-                'form.issueType': 'نوع المشكلة',
-                'form.submit': 'إرسال التقرير',
-                'issue.power_outage': '⚡ انقطاع التيار',
-                'priority.urgent': 'عاجل',
-                'message.success': 'تم إرسال التقرير بنجاح'
+                // Issue Types (Gujarati)
+                'issue.power_outage': '⚡ વીજળી કટોતી',
+                'issue.broken_pole': '🏗️ ટૂટેલો વીજળીનો ખંભ',
+                'issue.damaged_wire': '⚠️ ખરાબ તાર/કેબલ',
+                'issue.safety_concern': '🛡️ સુરક્ષાની ચિંતા',
+                'issue.billing_issue': '💳 બિલિંગ સમસ્યા',
+                'issue.service_improvement': '💡 સેવા સુધારાનો સુઝાવ',
+                'issue.other': '📝 અન્ય',
+
+                // Priority Levels (Gujarati)
+                'priority.low': 'ઓછું',
+                'priority.medium': 'મધ્યમ',
+                'priority.high': 'ઊંચું',
+                'priority.urgent': 'તાત્કાલિક',
+
+                // Status (Gujarati)
+                'status.reported': 'રિપોર્ટ કરેલ',
+                'status.in_progress': 'પ્રગતિમાં',
+                'status.resolved': 'હલ કરેલ',
+                'status.closed': 'બંધ',
+
+                // Messages (Gujarati)
+                'message.success': 'રિપોર્ટ સફળતાપૂર્વક જમા કરેલ',
+                'message.error': 'રિપોર્ટ જમા કરવામાં શ્રુટિ',
+                'message.loading': 'લોડ થઇ રહ્યું છે...',
+                'message.submitting': 'જમા કરી રહ્યા છીએ...',
+
+                // Map & Analytics (Gujarati)
+                'map.markers': 'વ્યક્તિગત માર્કર્સ',
+                'map.cluster': 'ક્લસ્ટરડ વ્યૂ',
+                'map.heatmap': 'હીટમૅપ વ્યૂ',
+                'map.analysis': 'વિશ્લેષણ',
+                'analytics.title': 'ભવિષ્યવાણી વિશ્લેષણ',
+                'analytics.maintenance': 'મેન્ટેનંસ યોજના',
+                'analytics.prediction': 'ઉપકરણ ફેલ્યરની ભવિષ્યવાણી'
             }
         };
     }
