@@ -41,14 +41,28 @@ class InternationalizationManager {
                 // Form Labels
                 'form.title': 'Submit Your Report',
                 'form.issueType': 'Type of Issue',
+                'form.selectIssueType': 'Select issue type...',
                 'form.priority': 'Priority Level',
                 'form.description': 'Description of Issue',
+                'form.descriptionPlaceholder': 'Please provide a detailed description of the issue you\'re experiencing...',
+                'form.charactersMinimum': 'characters (minimum 20)',
                 'form.location': 'Location Information',
+                'form.addressPlaceholder': 'Enter complete address (House No, Society, Area, City, State)',
+                'form.autoDetectLocation': 'Auto-Detect Location',
+                'form.clearLocation': 'Clear Location',
                 'form.contact': 'Contact Information',
+                'form.namePlaceholder': 'Your full name',
+                'form.phonePlaceholder': 'Your phone number',
+                'form.emailPlaceholder': 'your.email@example.com',
                 'form.photos': 'Photos (Optional)',
+                'form.photosHelp': 'Upload photos of the issue (Max 5 files, 5MB each)',
                 'form.notifications': 'Send me email updates about this issue',
                 'form.submit': 'Submit Report',
                 'form.clear': 'Clear Form',
+                
+                // Validation Messages
+                'validation.selectIssueType': 'Please select the type of issue you\'re reporting.',
+                'validation.descriptionRequired': 'Please provide a detailed description (minimum 20 characters).',
 
                 // Issue Types
                 'issue.power_outage': '⚡ Power Outage',
@@ -76,6 +90,17 @@ class InternationalizationManager {
                 'message.error': 'Error submitting report',
                 'message.loading': 'Loading...',
                 'message.submitting': 'Submitting...',
+                
+                // Page Titles
+                'page.checkReportTitle': 'Check Report Status - Public Feedback System',
+                
+                // Check Report Form
+                'form.referenceId': 'Reference ID',
+                'form.referenceIdPlaceholder': 'Enter your report reference ID',
+                'form.referenceIdHelp': 'Enter the reference ID you received when submitting your report',
+                'form.referenceIdExample': 'Example: REP202501001, REF20250106XXXX',
+                'form.checkStatus': 'Check Status',
+                'form.backToForm': 'Back to Report Form',
 
                 // Map & Analytics
                 'map.title': 'View Reports in Your Area',
@@ -107,14 +132,28 @@ class InternationalizationManager {
                 // Form Labels (Hindi)
                 'form.title': 'अपनी रिपोर्ट जमा करें',
                 'form.issueType': 'समस्या का प्रकार',
+                'form.selectIssueType': 'समस्या का प्रकार चुनें...',
                 'form.priority': 'प्राथमिकता स्तर',
                 'form.description': 'समस्या का विवरण',
+                'form.descriptionPlaceholder': 'कृपया अपनी समस्या का विस्तृत विवरण दें...',
+                'form.charactersMinimum': 'अक्षर (न्यूनतम 20)',
                 'form.location': 'स्थान की जानकारी',
+                'form.addressPlaceholder': 'पूरा पता दर्ज करें (मकान नं, सोसाइटी, क्षेत्र, शहर, राज्य)',
+                'form.autoDetectLocation': 'स्थान स्वचालित खोजें',
+                'form.clearLocation': 'स्थान साफ़ करें',
                 'form.contact': 'संपर्क जानकारी',
+                'form.namePlaceholder': 'आपका पूरा नाम',
+                'form.phonePlaceholder': 'आपका फोन नंबर',
+                'form.emailPlaceholder': 'आपका.ईमेल@उदाहरण.कॉम',
                 'form.photos': 'फोटो (वैकल्पिक)',
+                'form.photosHelp': 'समस्या की फोटो अपलोड करें (अधिकतम 5 फाइल, प्रत्येक 5MB)',
                 'form.notifications': 'इस समस्या के बारे में मुझे ईमेल अपडेट भेजें',
                 'form.submit': 'रिपोर्ट जमा करें',
                 'form.clear': 'फॉर्म साफ़ करें',
+                
+                // Validation Messages (Hindi)
+                'validation.selectIssueType': 'कृपया समस्या का प्रकार चुनें।',
+                'validation.descriptionRequired': 'कृपया विस्तृत विवरण दें (न्यूनतम 20 अक्षर)।',
 
                 // Issue Types (Hindi)
                 'issue.power_outage': '⚡ बिजली कटौती',
@@ -142,6 +181,17 @@ class InternationalizationManager {
                 'message.error': 'रिपोर्ट जमा करने में त्रुटि',
                 'message.loading': 'लोड हो रहा है...',
                 'message.submitting': 'जमा कर रहे हैं...',
+                
+                // Page Titles (Hindi)
+                'page.checkReportTitle': 'रिपोर्ट स्थिति जांचें - सार्वजनिक फीडबैक सिस्टम',
+                
+                // Check Report Form (Hindi)
+                'form.referenceId': 'संदर्भ आईडी',
+                'form.referenceIdPlaceholder': 'अपनी रिपोर्ट की संदर्भ आईडी दाखिल करें',
+                'form.referenceIdHelp': 'रिपोर्ट जमा करते समय प्राप्त संदर्भ आईडी दाखिल करें',
+                'form.referenceIdExample': 'उदाहरण: REP202501001, REF20250106XXXX',
+                'form.checkStatus': 'स्थिति जांचें',
+                'form.backToForm': 'रिपोर्ट फॉर्म पर वापस जाएं',
 
                 // Map (Hindi)
                 'map.title': 'अपने क्षेत्र में रिपोर्ट्स देखें',
@@ -174,14 +224,28 @@ class InternationalizationManager {
                 // Form Labels (Gujarati)
                 'form.title': 'તમારી રિપોર્ટ જમા કરો',
                 'form.issueType': 'સમસ્યાનો પ્રકાર',
+                'form.selectIssueType': 'સમસ્યાનો પ્રકાર પસંદ કરો...',
                 'form.priority': 'પ્રાથમિકતા પટ્ટી',
                 'form.description': 'સમસ્યાનું વર્ણન',
-                'form.location': 'સ્થણની માહિતી',
+                'form.descriptionPlaceholder': 'કૃપા કરીને તમારી સમસ્યાનું વિગતવાર વર્ણન આપો...',
+                'form.charactersMinimum': 'અક્ષરો (ન્યૂનતમ 20)',
+                'form.location': 'સ્થળની માહિતી',
+                'form.addressPlaceholder': 'સંપૂર્ણ સરનામું દાખલ કરો (ઘર નં, સોસાયટી, વિસ્તાર, શહેર, રાજ્ય)',
+                'form.autoDetectLocation': 'આપોઆપ સ્થળ શોધો',
+                'form.clearLocation': 'સ્થળ સાફ કરો',
                 'form.contact': 'સંપર્ક માહિતી',
+                'form.namePlaceholder': 'તમારું પૂરું નામ',
+                'form.phonePlaceholder': 'તમારો ફોન નંબર',
+                'form.emailPlaceholder': 'તમારો.ઇમેલ@ઉદાહરણ.કોમ',
                 'form.photos': 'ફોટો (વૈકલ્પિક)',
+                'form.photosHelp': 'સમસ્યાના ફોટો અપલોડ કરો (મહત્તમ 5 ફાઇલ, દરેક 5MB)',
                 'form.notifications': 'આ સમસ્યા વિશે મને ઇમેલ અપડેટ પાઠવો',
                 'form.submit': 'રિપોર્ટ જમા કરો',
                 'form.clear': 'ફોર્મ સાફ કરો',
+                
+                // Validation Messages (Gujarati)
+                'validation.selectIssueType': 'કૃપા કરીને સમસ્યાનો પ્રકાર પસંદ કરો.',
+                'validation.descriptionRequired': 'કૃપા કરીને વિગતવાર વર્ણન આપો (ન્યૂનતમ 20 અક્ષરો).',
 
                 // Issue Types (Gujarati)
                 'issue.power_outage': '⚡ વીજળી કટોતી',
@@ -209,6 +273,17 @@ class InternationalizationManager {
                 'message.error': 'રિપોર્ટ જમા કરવામાં શ્રુટિ',
                 'message.loading': 'લોડ થઇ રહ્યું છે...',
                 'message.submitting': 'જમા કરી રહ્યા છીએ...',
+                
+                // Page Titles (Gujarati)
+                'page.checkReportTitle': 'રિપોર્ટ સ્થિતિ જુઓ - સાર્વજનિક ફીડબૅક સિસ્ટમ',
+                
+                // Check Report Form (Gujarati)
+                'form.referenceId': 'સંદર્ભ આઈડી',
+                'form.referenceIdPlaceholder': 'તમારી રિપોર્ટની સંદર્ભ આઈડી દાખલ કરો',
+                'form.referenceIdHelp': 'રિપોર્ટ જમા કરતાં સમયે મળેલ સંદર્ભ આઈડી દાખલ કરો',
+                'form.referenceIdExample': 'ઉદાહરણ: REP202501001, REF20250106XXXX',
+                'form.checkStatus': 'સ્થિતિ જુઓ',
+                'form.backToForm': 'રિપોર્ટ ફોર્મ પર નકરો',
 
                 // Map & Analytics (Gujarati)
                 'map.title': 'તમારા વિસ્તારમાં રિપોર્ટ્સ જુઓ',
@@ -419,3 +494,5 @@ document.addEventListener('DOMContentLoaded', () => {
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = InternationalizationManager;
 }
+
+console.clear();

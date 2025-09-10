@@ -6,60 +6,163 @@
     <title>Public Feedback System - Report Issues</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <!-- Leaflet CSS for Interactive Maps -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <!-- Custom CSS for responsive design -->
     <style>
         body {
-            background: linear-gradient(135deg, #e0fbfc 0%, #3d5a80 100%);
+            background: linear-gradient(135deg, #e0fbfc 0%, #f8f9fa 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
         }
         .main-header {
-            background: rgba(224, 251, 252, 0.95);
+            background: linear-gradient(135deg, #3d5a80 0%, #293241 100%);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(61, 90, 128, 0.3);
-            padding: 1rem 0;
+            border-bottom: 1px solid rgba(152, 193, 217, 0.3);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(61, 90, 128, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .main-header h1 {
+            color: #e0fbfc !important;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .main-header p {
+            color: #98c1d9 !important;
+            margin-bottom: 0;
+        }
+        
+        @media (max-width: 767.98px) {
+            .main-header {
+                padding: 1rem 0;
+            }
+            .main-header h1 {
+                font-size: 1.5rem;
+            }
+            .main-header .btn {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.75rem;
+            }
         }
         .card {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(61, 90, 128, 0.3);
-            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(152, 193, 217, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(61, 90, 128, 0.1);
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            box-shadow: 0 20px 45px rgba(61, 90, 128, 0.15);
+            transform: translateY(-2px);
+        }
+        .card-header {
+            border-radius: 20px 20px 0 0 !important;
+            border-bottom: none;
+            font-weight: 600;
         }
         .btn-primary {
-            background: linear-gradient(45deg, #3d5a80, #293241);
+            background: linear-gradient(135deg, #3d5a80, #293241);
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             transition: all 0.3s ease;
             color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 6px 20px rgba(61, 90, 128, 0.3);
         }
         .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(61, 90, 128, 0.4);
+            background: linear-gradient(135deg, #ee6c4d, #98c1d9);
+        }
+        .btn-outline-primary {
+            color: #3d5a80;
+            border-color: #3d5a80;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-primary:hover {
+            background: #3d5a80;
+            border-color: #3d5a80;
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(61, 90, 128, 0.4);
-            background: linear-gradient(45deg, #ee6c4d, #98c1d9);
+            box-shadow: 0 8px 20px rgba(61, 90, 128, 0.3);
+        }
+        .btn-outline-secondary {
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-secondary:hover {
+            transform: translateY(-2px);
+        }
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid rgba(152, 193, 217, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
         }
         .form-control:focus {
             border-color: #3d5a80;
-            box-shadow: 0 0 0 0.2rem rgba(61, 90, 128, 0.25);
+            box-shadow: 0 0 0 0.25rem rgba(61, 90, 128, 0.15);
+            transform: translateY(-1px);
+        }
+        .form-select {
+            border-radius: 10px;
+            border: 2px solid rgba(152, 193, 217, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+        }
+        .form-select:focus {
+            border-color: #3d5a80;
+            box-shadow: 0 0 0 0.25rem rgba(61, 90, 128, 0.15);
         }
         .priority-card {
-            border: 2px solid #3d5a80;
-            border-radius: 10px;
-            padding: 1rem;
+            border: 2px solid rgba(152, 193, 217, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem 1rem;
             margin: 0.5rem;
             cursor: pointer;
             transition: all 0.3s ease;
             text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        .priority-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #3d5a80, #98c1d9);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
         }
         .priority-card:hover {
             border-color: #ee6c4d;
-            background-color: rgba(224, 251, 252, 0.5);
+            background: rgba(224, 251, 252, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(61, 90, 128, 0.2);
+        }
+        .priority-card:hover::before {
+            transform: scaleX(1);
         }
         .btn-check:checked + .priority-card {
             border-color: #ee6c4d;
-            background-color: rgba(238, 108, 77, 0.2);
+            background: linear-gradient(135deg, rgba(238, 108, 77, 0.1), rgba(152, 193, 217, 0.1));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(238, 108, 77, 0.3);
+        }
+        .btn-check:checked + .priority-card::before {
+            transform: scaleX(1);
+            background: linear-gradient(90deg, #ee6c4d, #98c1d9);
         }
         .address-details {
             background: rgba(224, 251, 252, 0.8);
@@ -72,154 +175,245 @@
             font-size: 0.9rem;
         }
         .location-section {
-            border: 2px dashed #3d5a80;
-            border-radius: 10px;
-            padding: 1.5rem;
+            border: 2px dashed rgba(152, 193, 217, 0.5);
+            border-radius: 15px;
+            padding: 2rem;
             transition: all 0.3s ease;
+            background: rgba(224, 251, 252, 0.1);
+            backdrop-filter: blur(5px);
         }
         .location-section.active {
             border-color: #ee6c4d;
-            background-color: rgba(224, 251, 252, 0.3);
+            background: linear-gradient(135deg, rgba(224, 251, 252, 0.3), rgba(238, 108, 77, 0.1));
+            border-style: solid;
+            box-shadow: 0 8px 25px rgba(238, 108, 77, 0.2);
         }
         .admin-btn {
-            background: rgba(61, 90, 128, 0.4);
-            border: 1px solid rgba(61, 90, 128, 0.6);
-            color: white;
-            border-radius: 10px;
+            background: rgba(224, 251, 252, 0.1);
+            border: 2px solid rgba(224, 251, 252, 0.3);
+            color: #e0fbfc;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
         }
         .admin-btn:hover {
-            background: rgba(238, 108, 77, 0.5);
-            color: white;
-        }
-        
-        /* Language Switcher Styles */
-        .language-switcher {
-            display: inline-block;
-            margin-right: 10px;
-        }
-        
-        .language-switcher .dropdown-toggle {
-            border: 1px solid rgba(61, 90, 128, 0.6);
-            background: rgba(61, 90, 128, 0.4);
-            color: white;
-        }
-        
-        .language-switcher .dropdown-toggle:hover {
-            background: rgba(238, 108, 77, 0.5);
+            background: rgba(238, 108, 77, 0.2);
             border-color: #ee6c4d;
+            color: #e0fbfc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(238, 108, 77, 0.3);
         }
         
-        /* RTL Support */
-        .rtl {
-            text-align: right;
+        @media (max-width: 767.98px) {
+            .admin-btn {
+                margin-bottom: 0.5rem;
+                width: 100%;
+            }
         }
         
-        .rtl .me-2 {
-            margin-left: 0.5rem !important;
-            margin-right: 0 !important;
+        /* Enhanced Form Styling */
+        .form-label {
+            font-weight: 600;
+            color: #3d5a80;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
         }
-        
-        .rtl .me-3 {
-            margin-left: 1rem !important;
-            margin-right: 0 !important;
+        .form-text {
+            color: #98c1d9;
+            font-size: 0.875rem;
         }
-        
-        /* Interactive Map Styles */
-        #interactiveMap {
-            height: 400px;
-            width: 100%;
-            border-radius: 10px;
-            border: 2px solid #3d5a80;
+        .form-check-label {
+            color: #3d5a80;
+            font-weight: 500;
         }
-        
-        .map-view-control, .analysis-control {
-            background: white;
-            border-radius: 5px;
-            padding: 5px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        .invalid-feedback {
+            font-weight: 500;
         }
-        
-        .custom-marker {
-            border-radius: 50%;
+        .alert {
+            border-radius: 12px;
+            border: none;
+            backdrop-filter: blur(10px);
         }
-        
-        .report-popup {
-            min-width: 250px;
-        }
-        
-        .marker-cluster {
-            background-clip: padding-box;
+        .modal-content {
             border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 40px rgba(61, 90, 128, 0.3);
+        }
+        .modal-header {
+            border-radius: 20px 20px 0 0;
+            border-bottom: none;
+        }
+        .modal-footer {
+            border-top: 1px solid rgba(152, 193, 217, 0.3);
         }
         
-        .marker-cluster div {
-            width: 30px;
-            height: 30px;
-            margin-left: 5px;
-            margin-top: 5px;
-            text-align: center;
-            border-radius: 15px;
-            font: 12px 'Helvetica Neue', Arial, Helvetica, sans-serif;
-            color: white;
+        /* Responsive Typography */
+        @media (max-width: 767.98px) {
+            .form-label {
+                font-size: 0.9rem;
+            }
+            .card-body {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Enhanced Container and Layout */
+        .container {
+            max-width: 1200px;
+        }
+        
+        /* Dynamic Sections Styling */
+        .dynamic-section {
+            animation: fadeInUp 0.5s ease-out;
+            border-left: 4px solid #ee6c4d;
+            background: linear-gradient(135deg, rgba(224, 251, 252, 0.1), rgba(255, 255, 255, 0.1));
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            backdrop-filter: blur(5px);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Improved Button Group Styling */
+        .btn-group-responsive {
             display: flex;
-            align-items: center;
-            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
         
-        .marker-cluster-small {
-            background-color: rgba(61, 90, 128, 0.6);
+        @media (max-width: 575.98px) {
+            .btn-group-responsive {
+                flex-direction: column;
+            }
+            .priority-card {
+                margin: 0.25rem;
+                padding: 1rem;
+            }
         }
         
-        .marker-cluster-medium {
-            background-color: rgba(238, 108, 77, 0.6);
+        /* Loading and Animation States */
+        .btn[disabled] {
+            opacity: 0.7;
+            transform: none !important;
         }
         
-        .marker-cluster-large {
-            background-color: rgba(220, 53, 69, 0.6);
+        .spinner-border-sm {
+            width: 1rem;
+            height: 1rem;
+        }
+        
+        /* Enhanced Focus States */
+        .btn:focus,
+        .form-control:focus,
+        .form-select:focus {
+            outline: none;
+        }
+        
+        /* Improved Spacing */
+        .main-content {
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+        }
+        
+        @media (max-width: 767.98px) {
+            .main-content {
+                padding-top: 1rem;
+                padding-bottom: 2rem;
+            }
+        }
+        
+        /* Power Outage Section Validation */
+        #powerOutageOptions.was-validated .invalid-feedback {
+            display: block;
+        }
+        
+        #powerOutageOptions .invalid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875em;
+            color: #dc3545;
         }
     </style>
+    
+    <!-- Responsive Meta Tags -->
+    <meta name="description" content="Report electricity issues and submit feedback to improve your community's power infrastructure.">
+    <meta name="keywords" content="electricity, power outage, report, feedback, community">
+    <meta name="author" content="Public Feedback System">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚡%3C/text%3E%3C/svg%3E">
 </head>
 <body>
     <!-- Header Section -->
     <header class="main-header">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h1 class="mb-2" data-i18n="site.title">
-                        <i class="fas fa-bolt me-3" style="color: #ee6c4d;"></i>
-                        Public Feedback System
+                <div class="col-lg-8 col-md-7 mb-3 mb-md-0">
+                    <h1 class="mb-2 d-flex align-items-center flex-wrap" data-i18n="site.title">
+                        <i class="fas fa-bolt me-3" style="color: #ee6c4d; font-size: 1.5em;"></i>
+                        <span>Public Feedback System</span>
                     </h1>
-                    <p class="mb-0" style="color: #333;" data-i18n="site.subtitle">Report electricity issues and suggest improvements for your community</p>
+                    <p class="mb-0 ps-2" data-i18n="site.subtitle">Report electricity issues and suggest improvements for your community</p>
                 </div>
-                <div class="col-md-4 text-end">
-                    <a href="check-report.html" class="btn admin-btn me-2" data-i18n="nav.checkReport">
-                        <i class="fas fa-search me-2"></i>
-                        Check My Report
-                    </a>
-                    <a href="../backend/Login.html" class="btn admin-btn" data-i18n="nav.adminAccess">
-                        <i class="fas fa-user-shield me-2"></i>
-                        Admin Access
-                    </a>
+                <div class="col-lg-4 col-md-5">
+                    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-md-end align-items-center">
+                        <!-- Language Switcher -->
+                        <div class="dropdown me-2" id="languageSwitcher">
+                            <button class="btn admin-btn dropdown-toggle" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-globe me-1"></i>
+                                <span id="currentLangFlag">🇬🇧</span> <span id="currentLangName">English</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="langDropdown">
+                                <li><a class="dropdown-item" href="#" onclick="switchLanguage('en')">🇬🇧 English</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="switchLanguage('hi')">🇮🇳 हिंदी</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="switchLanguage('gu')">🇮🇳 ગુજરાતી</a></li>
+                            </ul>
+                        </div>
+                        
+                        <a href="check-report.html" class="btn admin-btn" data-i18n="nav.checkReport">
+                            <i class="fas fa-search me-2"></i>
+                            <span class="d-none d-sm-inline">Check My Report</span>
+                            <span class="d-sm-none">Check Report</span>
+                        </a>
+                        <a href="../backend/Login.html" class="btn admin-btn" data-i18n="nav.adminAccess">
+                            <i class="fas fa-user-shield me-2"></i>
+                            <span class="d-none d-sm-inline">Admin Access</span>
+                            <span class="d-sm-none">Admin</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="container my-5">
-        <!-- Interactive Map Section -->
-        
+    <main class="container main-content">
         <div class="row justify-content-center">
-            <div class="col-lg-8">
+            <div class="col-xl-8 col-lg-10">
                 <!-- Report Form -->
-                <div class="card shadow">
-                    <div class="card-header text-white py-3" style="background: linear-gradient(45deg, #3d5a80, #293241);">
+                <div class="card shadow-lg">
+                    <div class="card-header text-white py-4" style="background: linear-gradient(135deg, #3d5a80, #293241);">
                         <h3 class="mb-0 text-center" data-i18n="form.title">
-                            <i class="fas fa-file-alt me-2"></i>
+                            <i class="fas fa-file-alt me-3"></i>
                             Submit Your Report
                         </h3>
+                        <p class="text-center mb-0 mt-2 opacity-75">
+                            Help us improve your community's electrical infrastructure
+                        </p>
                     </div>
-                    <div class="card-body p-4">
+                    <div class="card-body p-4 p-lg-5">
                         <form id="reportForm" method="POST" enctype="multipart/form-data">
                             <!-- Issue Type Selection -->
                             <div class="mb-3">
@@ -227,7 +421,7 @@
                                     <i class="fas fa-list me-2" style="color: #3d5a80;"></i>Type of Issue *
                                 </label>
                                 <select class="form-select" id="issueType" name="issue_type" required>
-                                    <option value="">Select issue type...</option>
+                                    <option value="" data-i18n="form.selectIssueType">Select issue type...</option>
                                     <option value="power_outage" data-i18n="issue.power_outage">⚡ Power Outage</option>
                                     <option value="broken_pole" data-i18n="issue.broken_pole">🏗️ Broken Electricity Pole</option>
                                     <option value="damaged_wire" data-i18n="issue.damaged_wire">⚠️ Damaged Wire/Cable</option>
@@ -236,32 +430,32 @@
                                     <option value="service_improvement" data-i18n="issue.service_improvement">💡 Service Improvement Suggestion</option>
                                     <option value="other" data-i18n="issue.other">📝 Other</option>
                                 </select>
-                                <div class="invalid-feedback">
+                                <div class="invalid-feedback" data-i18n="validation.selectIssueType">
                                     Please select the type of issue you're reporting.
                                 </div>
                             </div>
 
                             <!-- Dynamic Issue Type Specific Fields -->
                             <!-- Power Outage Options -->
-                            <div class="mb-3 d-none" id="powerOutageOptions">
+                            <div class="mb-4 d-none dynamic-section" id="powerOutageOptions">
                                 <label class="form-label">
                                     <i class="fas fa-home me-2" style="color: #3d5a80;"></i>Affected Area *
                                 </label>
-                                <div class="row">
+                                <div class="row g-3">
                                     <div class="col-md-6">
                                         <input type="radio" class="btn-check" name="outage_area" id="outage-home" value="home">
-                                        <label class="priority-card w-100" for="outage-home">
-                                            <i class="fas fa-home mb-2" style="color: #3d5a80;"></i>
+                                        <label class="priority-card w-100 h-100 d-flex flex-column justify-content-center" for="outage-home">
+                                            <i class="fas fa-home mb-3" style="color: #3d5a80; font-size: 2rem;"></i>
                                             <div><strong>Your Home Only</strong></div>
-                                            <small>Power issue specific to your property</small>
+                                            <small class="text-muted mt-2">Power issue specific to your property</small>
                                         </label>
                                     </div>
                                     <div class="col-md-6">
                                         <input type="radio" class="btn-check" name="outage_area" id="outage-area" value="area">
-                                        <label class="priority-card w-100" for="outage-area">
-                                            <i class="fas fa-map-marked-alt mb-2" style="color: #ee6c4d;"></i>
+                                        <label class="priority-card w-100 h-100 d-flex flex-column justify-content-center" for="outage-area">
+                                            <i class="fas fa-map-marked-alt mb-3" style="color: #ee6c4d; font-size: 2rem;"></i>
                                             <div><strong>Your Area</strong></div>
-                                            <small>Multiple homes/buildings affected</small>
+                                            <small class="text-muted mt-2">Multiple homes/buildings affected</small>
                                         </label>
                                     </div>
                                 </div>
@@ -271,7 +465,7 @@
                             </div>
 
                             <!-- Broken Pole Number -->
-                            <div class="mb-3 d-none" id="brokenPoleOptions">
+                            <div class="mb-4 d-none dynamic-section" id="brokenPoleOptions">
                                 <label for="poleNumber" class="form-label">
                                     <i class="fas fa-hashtag me-2" style="color: #3d5a80;"></i>Electricity Pole Number *
                                 </label>
@@ -281,7 +475,8 @@
                                     id="poleNumber" 
                                     name="pole_number" 
                                     placeholder="Enter the pole number (e.g., EP-001, POLE-123)"
-                                    maxlength="20">
+                                    maxlength="20"
+                                    required>
                                 <div class="form-text">
                                     <i class="fas fa-info-circle me-1"></i>
                                     Look for the number printed on the electricity pole. If not visible, describe the pole location.
@@ -292,7 +487,7 @@
                             </div>
 
                             <!-- Damaged Wire Pole Number -->
-                            <div class="mb-3 d-none" id="damagedWireOptions">
+                            <div class="mb-4 d-none dynamic-section" id="damagedWireOptions">
                                 <label for="wirePoleNumber" class="form-label">
                                     <i class="fas fa-hashtag me-2" style="color: #3d5a80;"></i>Nearest Pole Number *
                                 </label>
@@ -302,7 +497,8 @@
                                     id="wirePoleNumber" 
                                     name="wire_pole_number" 
                                     placeholder="Enter the nearest pole number (e.g., EP-001, POLE-123)"
-                                    maxlength="20">
+                                    maxlength="20"
+                                    required>
                                 <div class="form-text">
                                     <i class="fas fa-info-circle me-1"></i>
                                     Enter the pole number closest to the damaged wire/cable for quick identification.
@@ -313,62 +509,63 @@
                             </div>
 
                             <!-- Billing Issue Bill Number -->
-                            <div class="mb-3 d-none" id="billingIssueOptions">
+                            <div class="mb-4 d-none dynamic-section" id="billingIssueOptions">
                                 <label for="billNumber" class="form-label">
-                                    <i class="fas fa-receipt me-2" style="color: #3d5a80;"></i>Bill Number *
+                                    <i class="fas fa-receipt me-2" style="color: #3d5a80;"></i>Customer Number *
                                 </label>
                                 <input 
                                     type="text" 
                                     class="form-control" 
                                     id="billNumber" 
                                     name="bill_number" 
-                                    placeholder="Enter your electricity bill number"
-                                    maxlength="30">
+                                    placeholder="Enter your customer number"
+                                    maxlength="30"
+                                    required>
                                 <div class="form-text">
                                     <i class="fas fa-info-circle me-1"></i>
-                                    You can find your bill number on your electricity bill statement.
+                                    You can find your customer number on your electricity bill statement.
                                 </div>
                                 <div class="invalid-feedback">
-                                    Please enter your electricity bill number.
+                                    Please enter your customer number.
                                 </div>
                             </div>
 
                             <!-- Priority Level -->
-                            <div class="mb-3">
+                            <div class="mb-4">
                                 <label class="form-label" data-i18n="form.priority">
                                     <i class="fas fa-exclamation-circle me-2" style="color: #3d5a80;"></i>Priority Level *
                                 </label>
-                                <div class="row" role="group" aria-label="Priority selection">
-                                    <div class="col-md-3">
+                                <div class="row g-3" role="group" aria-label="Priority selection">
+                                    <div class="col-lg-3 col-md-6">
                                         <input type="radio" class="btn-check" name="priority" id="priority-low" value="low" required>
-                                        <label class="priority-card w-100" for="priority-low">
-                                            <i class="fas fa-circle mb-2" style="color: #98c1d9;"></i>
+                                        <label class="priority-card w-100 h-100 d-flex flex-column justify-content-center" for="priority-low">
+                                            <i class="fas fa-circle mb-3" style="color: #98c1d9; font-size: 1.5rem;"></i>
                                             <div><strong data-i18n="priority.low">Low</strong></div>
-                                            <small>Non-urgent</small>
+                                            <small class="text-muted mt-2">Non-urgent</small>
                                         </label>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-lg-3 col-md-6">
                                         <input type="radio" class="btn-check" name="priority" id="priority-medium" value="medium" required>
-                                        <label class="priority-card w-100" for="priority-medium">
-                                            <i class="fas fa-circle mb-2" style="color: #3d5a80;"></i>
+                                        <label class="priority-card w-100 h-100 d-flex flex-column justify-content-center" for="priority-medium">
+                                            <i class="fas fa-circle mb-3" style="color: #3d5a80; font-size: 1.5rem;"></i>
                                             <div><strong data-i18n="priority.medium">Medium</strong></div>
-                                            <small>Moderate</small>
+                                            <small class="text-muted mt-2">Moderate</small>
                                         </label>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-lg-3 col-md-6">
                                         <input type="radio" class="btn-check" name="priority" id="priority-high" value="high" required>
-                                        <label class="priority-card w-100" for="priority-high">
-                                            <i class="fas fa-circle mb-2" style="color: #ee6c4d;"></i>
+                                        <label class="priority-card w-100 h-100 d-flex flex-column justify-content-center" for="priority-high">
+                                            <i class="fas fa-circle mb-3" style="color: #ee6c4d; font-size: 1.5rem;"></i>
                                             <div><strong data-i18n="priority.high">High</strong></div>
-                                            <small>Important</small>
+                                            <small class="text-muted mt-2">Important</small>
                                         </label>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-lg-3 col-md-6">
                                         <input type="radio" class="btn-check" name="priority" id="priority-urgent" value="urgent" required>
-                                        <label class="priority-card w-100" for="priority-urgent">
-                                            <i class="fas fa-exclamation-triangle mb-2" style="color: #293241;"></i>
+                                        <label class="priority-card w-100 h-100 d-flex flex-column justify-content-center" for="priority-urgent">
+                                            <i class="fas fa-exclamation-triangle mb-3" style="color: #293241; font-size: 1.5rem;"></i>
                                             <div><strong data-i18n="priority.urgent">Urgent</strong></div>
-                                            <small>Critical</small>
+                                            <small class="text-muted mt-2">Critical</small>
                                         </label>
                                     </div>
                                 </div>
@@ -379,7 +576,7 @@
 
                             <!-- Description -->
                             <div class="mb-3">
-                                <label for="description" class="form-label">
+                                <label for="description" class="form-label" data-i18n="form.description">
                                     <i class="fas fa-comment-alt me-2" style="color: #3d5a80;"></i>Description of Issue *
                                 </label>
                                 <textarea 
@@ -387,21 +584,22 @@
                                     id="description" 
                                     name="description" 
                                     rows="4" 
+                                    data-i18n-placeholder="form.descriptionPlaceholder"
                                     placeholder="Please provide a detailed description of the issue you're experiencing..."
                                     required
                                     minlength="20"
                                     maxlength="1000"></textarea>
                                 <div class="form-text">
-                                    <span id="charCount">0</span>/1000 characters (minimum 20)
+                                    <span id="charCount">0</span>/1000 <span data-i18n="form.charactersMinimum">characters (minimum 20)</span>
                                 </div>
-                                <div class="invalid-feedback">
+                                <div class="invalid-feedback" data-i18n="validation.descriptionRequired">
                                     Please provide a detailed description (minimum 20 characters).
                                 </div>
                             </div>
 
                             <!-- Location Information -->
                             <div class="mb-3">
-                                <label class="form-label">
+                                <label class="form-label" data-i18n="form.location">
                                     <i class="fas fa-map-marker-alt me-2" style="color: #3d5a80;"></i>Location Information *
                                 </label>
                                 <div class="location-section" id="locationSection">
@@ -412,6 +610,7 @@
                                                 class="form-control" 
                                                 id="address" 
                                                 name="address" 
+                                                data-i18n-placeholder="form.addressPlaceholder"
                                                 placeholder="Enter complete address (House No, Society, Area, City, State)"
                                                 required>
                                             <div class="invalid-feedback">
@@ -423,10 +622,10 @@
                                             </div>
                                         </div>
                                         <div class="col-md-4">
-                                            <button type="button" class="btn btn-outline-primary w-100" id="getLocationBtn">
+                                            <button type="button" class="btn btn-outline-primary w-100" id="getLocationBtn" data-i18n="form.autoDetectLocation">
                                                 <i class="fas fa-crosshairs me-2"></i>Auto-Detect Location
                                             </button>
-                                            <button type="button" class="btn btn-outline-secondary w-100 mt-2" id="clearLocationBtn" style="display: none;">
+                                            <button type="button" class="btn btn-outline-secondary w-100 mt-2" id="clearLocationBtn" style="display: none;" data-i18n="form.clearLocation">
                                                 <i class="fas fa-times me-2"></i>Clear Location
                                             </button>
                                         </div>
@@ -449,53 +648,56 @@
                             </div>
 
                             <!-- Contact Information -->
-                            <div class="mb-3">
-                                <label class="form-label">
+                            <div class="mb-4">
+                                <label class="form-label" data-i18n="form.contact">
                                     <i class="fas fa-user me-2" style="color: #3d5a80;"></i>Contact Information *
                                 </label>
                                 <div class="row g-3">
-                                    <div class="col-md-6">
+                                    <div class="col-lg-6">
                                         <input 
                                             type="text" 
                                             class="form-control" 
                                             id="name" 
                                             name="name" 
+                                            data-i18n-placeholder="form.namePlaceholder"
                                             placeholder="Your full name"
                                             required>
                                         <div class="invalid-feedback">
                                             Please enter your full name.
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-lg-6">
                                         <input 
                                             type="tel" 
                                             class="form-control" 
                                             id="phone" 
                                             name="phone" 
+                                            data-i18n-placeholder="form.phonePlaceholder"
                                             placeholder="Your phone number"
                                             required>
                                         <div class="invalid-feedback">
                                             Please enter your phone number.
                                         </div>
                                     </div>
-                                </div>
-                                <div class="mt-2">
-                                    <input 
-                                        type="email" 
-                                        class="form-control" 
-                                        id="email" 
-                                        name="email" 
-                                        placeholder="your.email@example.com"
-                                        required>
-                                    <div class="invalid-feedback">
-                                        Please enter a valid email address.
+                                    <div class="col-12">
+                                        <input 
+                                            type="email" 
+                                            class="form-control" 
+                                            id="email" 
+                                            name="email" 
+                                            data-i18n-placeholder="form.emailPlaceholder"
+                                            placeholder="your.email@example.com"
+                                            required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid email address.
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Photo Upload -->
                             <div class="mb-3">
-                                <label for="photos" class="form-label">
+                                <label for="photos" class="form-label" data-i18n="form.photos">
                                     <i class="fas fa-camera me-2" style="color: #3d5a80;"></i>Photos (Optional)
                                 </label>
                                 <input 
@@ -505,7 +707,7 @@
                                     name="photos[]" 
                                     multiple 
                                     accept="image/*">
-                                <div class="form-text">
+                                <div class="form-text" data-i18n="form.photosHelp">
                                     Upload photos of the issue (Max 5 files, 5MB each)
                                 </div>
                             </div>
@@ -519,7 +721,7 @@
                                         id="notifications" 
                                         name="notifications" 
                                         value="1">
-                                    <label class="form-check-label" for="notifications">
+                                    <label class="form-check-label" for="notifications" data-i18n="form.notifications">
                                         <i class="fas fa-bell me-2"></i>
                                         Send me email updates about this issue
                                     </label>
@@ -527,15 +729,15 @@
                             </div>
 
                             <!-- Submit Button -->
-                            <div class="d-grid gap-2">
-                                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                            <div class="d-grid gap-3">
+                                <button type="submit" class="btn btn-primary btn-lg py-3" id="submitBtn">
                                     <i class="fas fa-paper-plane me-2"></i>
-                                    <span id="submitText">Submit Report</span>
+                                    <span id="submitText" data-i18n="form.submit">Submit Report</span>
                                     <div class="spinner-border spinner-border-sm ms-2 d-none" id="submitSpinner" role="status">
-                                        <span class="visually-hidden">Loading...</span>
+                                        <span class="visually-hidden" data-i18n="message.loading">Loading...</span>
                                     </div>
                                 </button>
-                                <button type="reset" class="btn btn-outline-secondary">
+                                <button type="reset" class="btn btn-outline-secondary py-2" data-i18n="form.clear">
                                     <i class="fas fa-undo me-2"></i>Clear Form
                                 </button>
                             </div>
@@ -552,31 +754,38 @@
     <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="modal-header text-white" style="background: linear-gradient(45deg, #98c1d9, #3d5a80);">
+                <div class="modal-header text-white" style="background: linear-gradient(135deg, #3d5a80, #98c1d9);">
                     <h5 class="modal-title" data-i18n="message.success">
                         <i class="fas fa-check-circle me-2"></i>
                         Report Submitted Successfully
                     </h5>
                 </div>
-                <div class="modal-body">
-                    <p>Thank you for your report! We have received your submission and will review it shortly.</p>
-                    <div class="alert alert-info">
-                        <strong>Reference ID:</strong> 
-                        <span id="referenceId" class="fw-bold text-primary"></span>
-                        <button class="btn btn-sm" style="background: #3d5a80; color: white;" onclick="copyReferenceId()" title="Copy to clipboard">
-                            <i class="fas fa-copy"></i>
-                        </button>
+                <div class="modal-body p-4">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-check-circle" style="font-size: 4rem; color: #98c1d9;"></i>
                     </div>
-                    <p class="mb-0">You can use this reference ID to track the status of your report.</p>
-                    <div class="mt-3">
-                        <a href="check-report.html" class="btn" style="background: #ee6c4d; color: white;" data-i18n="nav.checkReport">
+                    <p class="text-center mb-4">Thank you for your report! We have received your submission and will review it shortly.</p>
+                    <div class="alert" style="background: linear-gradient(135deg, rgba(224, 251, 252, 0.3), rgba(152, 193, 217, 0.2)); border: 1px solid #98c1d9;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Reference ID:</strong> 
+                                <span id="referenceId" class="fw-bold text-primary"></span>
+                            </div>
+                            <button class="btn btn-sm" style="background: #3d5a80; color: white;" onclick="copyReferenceId()" title="Copy to clipboard">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-center text-muted mb-4">You can use this reference ID to track the status of your report.</p>
+                    <div class="text-center">
+                        <a href="check-report.html" class="btn" style="background: #ee6c4d; color: white; border-radius: 12px;" data-i18n="nav.checkReport">
                             <i class="fas fa-search me-2"></i>
                             Check Report Status
                         </a>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn" style="background: #e0fbfc; color: #3d5a80; border: 1px solid #3d5a80;" data-bs-dismiss="modal">
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
                         <i class="fas fa-home me-2"></i><span data-i18n="form.close">Close</span>
                     </button>
                     <button type="button" class="btn btn-primary" onclick="window.location.reload()">
@@ -589,16 +798,10 @@
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Leaflet JavaScript for Interactive Maps -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
-    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
-    <!-- Internationalization Script -->
-    <script src="../assets/js/i18n.js"></script>
-    <!-- Interactive Map Script -->
-    <script src="../assets/js/interactive-map.js"></script>
-    <!-- Geolocation Script -->
+    <!-- Enhanced Geolocation Script -->
     <script src="../assets/js/geolocation.js"></script>
+    <!-- Internationalization (i18n) Script -->
+    <script src="../assets/js/i18n.js"></script>
     
     <script>
         // Dynamic form sections based on issue type
@@ -617,12 +820,19 @@
                 const section = document.getElementById(sectionId);
                 if (section) {
                     section.classList.add('d-none');
+                    section.classList.remove('dynamic-section');
                     // Clear required attribute from hidden fields
                     const inputs = section.querySelectorAll('input, select, textarea');
                     inputs.forEach(input => {
-                        input.removeAttribute('required');
-                        input.value = '';
-                        input.classList.remove('is-invalid');
+                        if (input.type === 'radio' || input.type === 'checkbox') {
+                            // For radio buttons, we just need to uncheck them when hiding
+                            input.checked = false;
+                            input.classList.remove('is-invalid');
+                        } else {
+                            input.removeAttribute('required');
+                            input.value = '';
+                            input.classList.remove('is-invalid');
+                        }
                     });
                 }
             });
@@ -648,6 +858,9 @@
                     targetSection = 'billingIssueOptions';
                     requiredFields = ['bill_number'];
                     break;
+                default:
+                    // For other options, no dynamic section is shown
+                    return;
             }
             
             // Show the target section and set required fields
@@ -655,12 +868,21 @@
                 const section = document.getElementById(targetSection);
                 if (section) {
                     section.classList.remove('d-none');
+                    section.classList.add('dynamic-section');
                     
                     // Set required attribute for relevant fields
                     requiredFields.forEach(fieldName => {
-                        const field = section.querySelector(`[name="${fieldName}"]`);
-                        if (field) {
-                            field.setAttribute('required', 'required');
+                        // For radio buttons, we need to set required on each radio button in the group
+                        if (fieldName === 'outage_area') {
+                            const radioButtons = section.querySelectorAll('input[name="outage_area"]');
+                            radioButtons.forEach(radio => {
+                                radio.setAttribute('required', 'required');
+                            });
+                        } else {
+                            const field = section.querySelector(`[name="${fieldName}"]`);
+                            if (field) {
+                                field.setAttribute('required', 'required');
+                            }
                         }
                     });
                 }
@@ -671,12 +893,33 @@
         document.getElementById('reportForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
-            const submitBtn = document.getElementById('submitBtn');
-            const submitText = document.getElementById('submitText');
-            const submitSpinner = document.getElementById('submitSpinner');
+            // Custom validation for radio buttons
+            const issueType = document.getElementById('issueType').value;
+            let isValid = true;
+            
+            // Check if power outage area is selected
+            if (issueType === 'power_outage') {
+                const outageAreaSelected = document.querySelector('input[name="outage_area"]:checked');
+                const powerOutageSection = document.getElementById('powerOutageOptions');
+                const invalidFeedback = powerOutageSection.querySelector('.invalid-feedback');
+                
+                if (!outageAreaSelected) {
+                    isValid = false;
+                    // Add visual indication of error
+                    powerOutageSection.classList.add('was-validated');
+                    if (invalidFeedback) {
+                        invalidFeedback.style.display = 'block';
+                    }
+                } else {
+                    powerOutageSection.classList.remove('was-validated');
+                    if (invalidFeedback) {
+                        invalidFeedback.style.display = 'none';
+                    }
+                }
+            }
             
             // Validate form
-            if (!this.checkValidity()) {
+            if (!isValid || !this.checkValidity()) {
                 e.stopPropagation();
                 this.classList.add('was-validated');
                 
@@ -689,9 +932,14 @@
                 return;
             }
             
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitSpinner = document.getElementById('submitSpinner');
+            
             // Show loading state
             submitBtn.disabled = true;
-            submitText.textContent = 'Submitting...';
+            const loadingText = window.i18nManager ? window.i18nManager.translate('message.submitting') : 'Submitting...';
+            submitText.textContent = loadingText;
             submitSpinner.classList.remove('d-none');
             
             try {
@@ -734,6 +982,10 @@
                     this.classList.remove('was-validated');
                     document.getElementById('charCount').textContent = '0';
                     document.getElementById('locationDisplay').classList.add('d-none');
+                    
+                    // Hide power outage options section
+                    document.getElementById('powerOutageOptions').classList.add('d-none');
+                    document.getElementById('powerOutageOptions').classList.remove('dynamic-section');
                 } else {
                     // Show validation errors
                     if (result.errors && Object.keys(result.errors).length > 0) {
@@ -766,7 +1018,8 @@
             } finally {
                 // Reset button state
                 submitBtn.disabled = false;
-                submitText.textContent = 'Submit Report';
+                const defaultText = window.i18nManager ? window.i18nManager.translate('form.submit') : 'Submit Report';
+                submitText.textContent = defaultText;
                 submitSpinner.classList.add('d-none');
             }
         });
@@ -777,6 +1030,21 @@
             // Clear validation error when user starts typing
             if (this.classList.contains('is-invalid')) {
                 this.classList.remove('is-invalid');
+            }
+        });
+        
+        // Handle radio button selection for power outage area
+        document.addEventListener('change', function(e) {
+            if (e.target && e.target.name === 'outage_area') {
+                // Clear validation error when user selects an option
+                const powerOutageSection = document.getElementById('powerOutageOptions');
+                if (powerOutageSection) {
+                    powerOutageSection.classList.remove('was-validated');
+                    const invalidFeedback = powerOutageSection.querySelector('.invalid-feedback');
+                    if (invalidFeedback) {
+                        invalidFeedback.style.display = 'none';
+                    }
+                }
             }
         });
         
@@ -791,6 +1059,23 @@
         
         // Enhanced location functionality integration
         document.addEventListener('DOMContentLoaded', function() {
+            // Initialize language system on page load
+            if (window.i18nManager) {
+                const currentLang = window.i18nManager.getCurrentLanguage();
+                updateLanguageDisplay(currentLang);
+                
+                // Listen for language change events
+                document.addEventListener('languageChanged', function(e) {
+                    updateLanguageDisplay(e.detail.language);
+                    
+                    // Update submit button text when language changes
+                    const submitText = document.getElementById('submitText');
+                    if (submitText && !document.getElementById('submitBtn').disabled) {
+                        submitText.textContent = window.i18nManager.translate('form.submit');
+                    }
+                });
+            }
+            
             // Add clear location button functionality
             const clearLocationBtn = document.getElementById('clearLocationBtn');
             if (clearLocationBtn) {
@@ -853,6 +1138,41 @@
             const referenceId = document.getElementById('referenceId').textContent;
             copyToClipboard(referenceId);
         }
+        
+        // Language switching functionality
+        function switchLanguage(lang) {
+            if (window.i18nManager) {
+                window.i18nManager.switchLanguage(lang);
+                updateLanguageDisplay(lang);
+            }
+        }
+        
+        function updateLanguageDisplay(lang) {
+            const langData = {
+                'en': { flag: '🇬🇧', name: 'English' },
+                'hi': { flag: '🇮🇳', name: 'हिंदी' },
+                'gu': { flag: '🇮🇳', name: 'ગુજરાતી' }
+            };
+            
+            if (langData[lang]) {
+                document.getElementById('currentLangFlag').textContent = langData[lang].flag;
+                document.getElementById('currentLangName').textContent = langData[lang].name;
+            }
+        }
+        
+        // Initialize language system on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize i18n if available
+            if (window.i18nManager) {
+                const currentLang = window.i18nManager.getCurrentLanguage();
+                updateLanguageDisplay(currentLang);
+                
+                // Listen for language change events
+                document.addEventListener('languageChanged', function(e) {
+                    updateLanguageDisplay(e.detail.language);
+                });
+            }
+        });
     </script>
 </body>
 </html>

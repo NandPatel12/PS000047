@@ -139,6 +139,20 @@
     </style>
 </head>
 <body>
+    <!-- Language Switcher -->
+    <div class="position-fixed" style="top: 20px; right: 20px; z-index: 1000;">
+        <div class="dropdown" id="languageSwitcher">
+            <button class="btn btn-light dropdown-toggle" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-globe me-1"></i>
+                <span id="currentLangFlag">🇬🇧</span> <span id="currentLangName">English</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="langDropdown">
+                <li><a class="dropdown-item" href="#" onclick="switchLanguage('en')">🇬🇧 English</a></li>
+                <li><a class="dropdown-item" href="#" onclick="switchLanguage('hi')">🇮🇳 हिंदी</a></li>
+                <li><a class="dropdown-item" href="#" onclick="switchLanguage('gu')">🇮🇳 ગુજરાતી</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-md-6">
@@ -160,9 +174,9 @@
                                     data-i18n-placeholder="form.referenceIdPlaceholder"
                                     placeholder="Enter your report reference ID"
                                     required>
-                                <div class="form-text">
+                                <div class="form-text" data-i18n="form.referenceIdHelp">
                                     Enter the reference ID you received when submitting your report
-                                    <br><small class="text-muted">Example: REP202501001, REF20250106XXXX</small>
+                                    <br><small class="text-muted" data-i18n="form.referenceIdExample">Example: REP202501001, REF20250106XXXX</small>
                                 </div>
                             </div>
                             <div class="d-grid gap-2">
@@ -189,6 +203,39 @@
     <!-- Internationalization Script -->
     <script src="../assets/js/i18n.js"></script>
     <script>
+        // Language switching functionality
+        function switchLanguage(lang) {
+            if (window.i18nManager) {
+                window.i18nManager.switchLanguage(lang);
+                updateLanguageDisplay(lang);
+            }
+        }
+        
+        function updateLanguageDisplay(lang) {
+            const langData = {
+                'en': { flag: '🇬🇧', name: 'English' },
+                'hi': { flag: '🇮🇳', name: 'हिंदी' },
+                'gu': { flag: '🇮🇳', name: 'ગુજરાતી' }
+            };
+            
+            if (langData[lang]) {
+                document.getElementById('currentLangFlag').textContent = langData[lang].flag;
+                document.getElementById('currentLangName').textContent = langData[lang].name;
+            }
+        }
+        
+        // Initialize language system on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.i18nManager) {
+                const currentLang = window.i18nManager.getCurrentLanguage();
+                updateLanguageDisplay(currentLang);
+                
+                // Listen for language change events
+                document.addEventListener('languageChanged', function(e) {
+                    updateLanguageDisplay(e.detail.language);
+                });
+            }
+        });
         class ReportChecker {
             constructor() {
                 this.initializeForm();

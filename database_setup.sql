@@ -146,5 +146,3 @@ LIMIT 20;
 CREATE INDEX idx_reports_status_priority ON reports(status, priority);
 CREATE INDEX idx_reports_created_date ON reports(DATE(created_at));
 CREATE INDEX idx_logs_action_date ON system_logs(action, created_at);
-
-

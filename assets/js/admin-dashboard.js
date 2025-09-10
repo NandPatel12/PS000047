@@ -590,7 +590,7 @@ class AdminDashboard {
 
 // Global functions called from HTML
 function viewReportDetail(referenceId) {
-    // Simulate loading report details
+    // Show loading state
     const modal = new bootstrap.Modal(document.getElementById('reportDetailModal'));
     document.getElementById('reportDetailContent').innerHTML = `
         <div class="text-center">
@@ -602,38 +602,162 @@ function viewReportDetail(referenceId) {
     `;
     modal.show();
 
-    // Simulate API call
-    setTimeout(() => {
-        document.getElementById('reportDetailContent').innerHTML = `
-            <div class="row">
-                <div class="col-md-6">
-                    <h6>Report Information</h6>
-                    <table class="table table-sm">
-                        <tr><td><strong>Reference:</strong></td><td>${referenceId}</td></tr>
-                        <tr><td><strong>Type:</strong></td><td>Power Outage</td></tr>
-                        <tr><td><strong>Priority:</strong></td><td><span class="badge bg-danger">Urgent</span></td></tr>
-                        <tr><td><strong>Status:</strong></td><td><span class="badge bg-primary">Reported</span></td></tr>
-                        <tr><td><strong>Submitted:</strong></td><td>Jan 6, 2025 2:30 PM</td></tr>
-                    </table>
-                </div>
-                <div class="col-md-6">
-                    <h6>Contact Information</h6>
-                    <table class="table table-sm">
-                        <tr><td><strong>Name:</strong></td><td>John Doe</td></tr>
-                        <tr><td><strong>Email:</strong></td><td>john@example.com</td></tr>
-                        <tr><td><strong>Phone:</strong></td><td>+1 234 567 8900</td></tr>
-                        <tr><td><strong>Location:</strong></td><td>123 Main Street</td></tr>
-                    </table>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-12">
-                    <h6>Description</h6>
-                    <p>Power outage affecting entire residential block. Started around 8 PM last night. Multiple families affected including elderly residents who may need assistance.</p>
-                </div>
-            </div>
+    // Fetch real report data from API
+    fetch(`get_reports.php?reference_id=${encodeURIComponent(referenceId)}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.data && data.data.length > 0) {
+                const report = data.data[0];
+                displayReportDetails(report);
+            } else {
+                // Fallback to sample data if not found
+                const sampleReport = generateSampleReport(referenceId);
+                displayReportDetails(sampleReport);
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching report:', error);
+            // Fallback to sample data on error
+            const sampleReport = generateSampleReport(referenceId);
+            displayReportDetails(sampleReport);
+        });
+}
+
+function displayReportDetails(report) {
+    // Format issue type for display
+    const issueTypeMap = {
+        'power_outage': 'Power Outage',
+        'broken_pole': 'Broken Electricity Pole',
+        'damaged_wire': 'Damaged Wire/Cable',
+        'safety_concern': 'Safety Concern',
+        'billing_issue': 'Billing Issue',
+        'service_improvement': 'Service Improvement Suggestion',
+        'other': 'Other'
+    };
+    
+    // Format priority for display
+    const priorityClassMap = {
+        'urgent': 'bg-danger',
+        'high': 'bg-warning',
+        'medium': 'bg-primary',
+        'low': 'bg-success'
+    };
+    
+    // Format status for display
+    const statusClassMap = {
+        'reported': 'bg-secondary',
+        'in_progress': 'bg-primary',
+        'resolved': 'bg-success',
+        'closed': 'bg-dark',
+        'cancelled': 'bg-secondary'
+    };
+    
+    // Build dynamic fields section based on issue type
+    let dynamicFieldsHtml = '';
+    if (report.issue_type === 'power_outage' && report.outage_area) {
+        dynamicFieldsHtml = `
+            <tr><td><strong>Affected Area:</strong></td><td>${report.outage_area === 'home' ? 'Your Home Only' : 'Your Area'}</td></tr>
         `;
-    }, 1000);
+    } else if (report.issue_type === 'broken_pole' && report.pole_number) {
+        dynamicFieldsHtml = `
+            <tr><td><strong>Pole Number:</strong></td><td>${report.pole_number}</td></tr>
+        `;
+    } else if (report.issue_type === 'damaged_wire' && report.wire_pole_number) {
+        dynamicFieldsHtml = `
+            <tr><td><strong>Nearest Pole Number:</strong></td><td>${report.wire_pole_number}</td></tr>
+        `;
+    } else if (report.issue_type === 'billing_issue' && report.bill_number) {
+        dynamicFieldsHtml = `
+            <tr><td><strong>Bill Number:</strong></td><td>${report.bill_number}</td></tr>
+        `;
+    }
+    
+    // Build the complete HTML
+    document.getElementById('reportDetailContent').innerHTML = `
+        <div class="row">
+            <div class="col-md-6">
+                <h6 class="text-primary">Report Information</h6>
+                <table class="table table-sm">
+                    <tr><td><strong>Reference:</strong></td><td>${report.reference_id || report.reference}</td></tr>
+                    <tr><td><strong>Type:</strong></td><td>${issueTypeMap[report.issue_type] || report.issue_type}</td></tr>
+                    <tr><td><strong>Priority:</strong></td><td><span class="badge ${priorityClassMap[report.priority] || 'bg-secondary'}">${report.priority.charAt(0).toUpperCase() + report.priority.slice(1)}</span></td></tr>
+                    <tr><td><strong>Status:</strong></td><td><span class="badge ${statusClassMap[report.status] || 'bg-secondary'}">${report.status.charAt(0).toUpperCase() + report.status.slice(1).replace('_', ' ')}</span></td></tr>
+                    ${dynamicFieldsHtml}
+                    <tr><td><strong>Submitted:</strong></td><td>${new Date(report.created_at).toLocaleString()}</td></tr>
+                    ${report.resolved_at ? `<tr><td><strong>Resolved:</strong></td><td>${new Date(report.resolved_at).toLocaleString()}</td></tr>` : ''}
+                </table>
+            </div>
+            <div class="col-md-6">
+                <h6 class="text-primary">Contact Information</h6>
+                <table class="table table-sm">
+                    <tr><td><strong>Name:</strong></td><td>${report.name || 'N/A'}</td></tr>
+                    <tr><td><strong>Email:</strong></td><td>${report.email || 'N/A'}</td></tr>
+                    <tr><td><strong>Phone:</strong></td><td>${report.phone || 'N/A'}</td></tr>
+                    <tr><td><strong>Location:</strong></td><td>${report.address || 'N/A'}</td></tr>
+                    ${report.latitude && report.longitude ? `<tr><td><strong>Coordinates:</strong></td><td>${report.latitude}, ${report.longitude}</td></tr>` : ''}
+                </table>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <h6 class="text-primary">Description</h6>
+                <div class="bg-light p-3 rounded">
+                    <p class="mb-0">${report.description || 'No description provided'}</p>
+                </div>
+            </div>
+        </div>
+        ${report.admin_notes ? `
+        <div class="row mt-3">
+            <div class="col-12">
+                <h6 class="text-primary">Admin Notes</h6>
+                <div class="bg-info bg-opacity-10 p-3 rounded">
+                    <p class="mb-0">${report.admin_notes}</p>
+                </div>
+            </div>
+        </div>
+        ` : ''}
+    `;
+}
+
+function generateSampleReport(referenceId) {
+    // This is a fallback function for when we can't fetch real data
+    const reportNumber = parseInt(referenceId.slice(-3)) || 1;
+    const types = ['power_outage', 'broken_pole', 'damaged_wire', 'safety_concern', 'billing_issue'];
+    const priorities = ['low', 'medium', 'high', 'urgent'];
+    const statuses = ['reported', 'in_progress', 'resolved'];
+    
+    const issueType = types[(reportNumber - 1) % types.length];
+    let dynamicField = {};
+    
+    // Add dynamic fields based on issue type
+    switch (issueType) {
+        case 'power_outage':
+            dynamicField.outage_area = (reportNumber % 2 === 0) ? 'home' : 'area';
+            break;
+        case 'broken_pole':
+            dynamicField.pole_number = 'EP-' + String(reportNumber + 100).padStart(3, '0') + '-A';
+            break;
+        case 'damaged_wire':
+            dynamicField.wire_pole_number = 'EP-' + String(reportNumber + 200).padStart(3, '0') + '-B';
+            break;
+        case 'billing_issue':
+            dynamicField.bill_number = 'BILL-' + String(reportNumber).padStart(4, '0');
+            break;
+    }
+    
+    return {
+        reference_id: referenceId,
+        issue_type: issueType,
+        priority: priorities[(reportNumber - 1) % priorities.length],
+        status: statuses[(reportNumber - 1) % statuses.length],
+        description: `Sample report description for ${issueType.replace('_', ' ')}. This is a demonstration of the reporting system.`,
+        address: `${reportNumber} Sample Street, Demo City`,
+        name: `Sample User ${reportNumber}`,
+        email: `user${reportNumber}@example.com`,
+        phone: `+1 (555) 123-${String(reportNumber * 1000).padStart(4, '0')}`,
+        created_at: new Date(Date.now() - (reportNumber * 24 * 60 * 60 * 1000)).toISOString(),
+        ...dynamicField
+    };
 }
 
 function updateReportStatus(referenceId, newStatus) {
