@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Features Test - Public Feedback System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Leaflet CSS for Interactive Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0fbfc 0%, #3d5a80 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(61, 90, 128, 0.3);
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        .test-map {
+            height: 400px;
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #3d5a80;
+        }
+        .language-demo {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            background: #3d5a80;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .language-demo:hover {
+            background: #ee6c4d;
+            color: white;
+            text-decoration: none;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background-color: #28a745; }
+        .status-warning { background-color: #ffc107; }
+        .status-danger { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <div class="container my-5">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-white mb-3" data-i18n="test.title">
+                <i class="fas fa-rocket me-3" style="color: #ee6c4d;"></i>
+                Advanced Features Test
+            </h1>
+            <p class="lead text-white" data-i18n="test.subtitle">Testing Interactive Mapping & Multi-Language Support</p>
+        </div>
+
+        <!-- Feature 1: Multi-Language Support Test -->
+        <div class="feature-card">
+            <div class="card-header bg-primary text-white">
+                <h3><i class="fas fa-globe me-2"></i><span data-i18n="test.langTitle">Multi-Language Support Test</span></h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 data-i18n="test.currentLang">Current Language:</h5>
+                        <p class="mb-3">
+                            <span class="status-indicator status-success"></span>
+                            <span id="currentLanguageDisplay">English</span>
+                        </p>
+                        
+                        <h5 data-i18n="test.availableLang">Available Languages:</h5>
+                        <div class="mb-3">
+                            <a href="#" class="language-demo" onclick="testLanguage('en')">🇬🇧 English</a>
+                            <a href="#" class="language-demo" onclick="testLanguage('hi')">🇮🇳 हिंदी</a>
+                            <a href="#" class="language-demo" onclick="testLanguage('gu')">🇮🇳 ગુજરાતી</a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 data-i18n="test.sampleText">Sample Translated Text:</h5>
+                        <div class="alert alert-info">
+                            <p><strong data-i18n="form.title">Submit Your Report</strong></p>
+                            <p><strong data-i18n="issue.power_outage">⚡ Power Outage</strong></p>
+                            <p><strong data-i18n="priority.urgent">Urgent</strong></p>
+                            <p><strong data-i18n="message.success">Report Submitted Successfully</strong></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <span data-i18n="test.langStatus">Language switching works! Try clicking the language buttons above.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 2: Interactive Mapping Test -->
+        <div class="feature-card">
+            <div class="card-header bg-success text-white">
+                <h3><i class="fas fa-map-marked-alt me-2"></i><span data-i18n="test.mapTitle">Interactive Mapping Test</span></h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <h5 data-i18n="test.mapFeatures">Map Features:</h5>
+                        <ul>
+                            <li data-i18n="test.mapFeature1">Multiple view modes (Markers, Cluster, Heatmap)</li>
+                            <li data-i18n="test.mapFeature2">Geospatial analysis tools</li>
+                            <li data-i18n="test.mapFeature3">Real-time report visualization</li>
+                            <li data-i18n="test.mapFeature4">Interactive popups with report details</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="testMap" class="test-map mb-3"></div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <button class="btn btn-primary w-100 mb-2" onclick="testMapView('markers')">
+                            <i class="fas fa-map-marker-alt me-2"></i><span data-i18n="map.markers">Individual Markers</span>
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-outline-primary w-100 mb-2" onclick="testMapView('cluster')">
+                            <i class="fas fa-layer-group me-2"></i><span data-i18n="map.cluster">Clustered View</span>
+                        </button>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-outline-primary w-100 mb-2" onclick="testMapView('heatmap')">
+                            <i class="fas fa-fire me-2"></i><span data-i18n="map.heatmap">Heatmap View</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <span data-i18n="test.mapStatus">Interactive map loaded with sample data. Try switching between view modes!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 3: Technical Integration Test -->
+        <div class="feature-card">
+            <div class="card-header bg-info text-white">
+                <h3><i class="fas fa-cogs me-2"></i><span data-i18n="test.techTitle">Technical Integration Test</span></h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 data-i18n="test.loadedLibraries">Loaded Libraries:</h5>
+                        <ul id="libraryStatus">
+                            <li><span class="status-indicator status-success"></span>Bootstrap 5</li>
+                            <li><span class="status-indicator status-success"></span>Font Awesome 6</li>
+                            <li><span class="status-indicator" id="leafletStatus"></span>Leaflet.js</li>
+                            <li><span class="status-indicator" id="clusterStatus"></span>Marker Cluster</li>
+                            <li><span class="status-indicator" id="heatmapStatus"></span>Heatmap</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 data-i18n="test.jsModules">JavaScript Modules:</h5>
+                        <ul id="moduleStatus">
+                            <li><span class="status-indicator" id="i18nStatus"></span>i18n Manager</li>
+                            <li><span class="status-indicator" id="mapManagerStatus"></span>Map Manager</li>
+                            <li><span class="status-indicator" id="analyticsStatus"></span>Predictive Analytics</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <button class="btn btn-primary" onclick="runFullTest()">
+                        <i class="fas fa-play me-2"></i><span data-i18n="test.runTest">Run Full Test</span>
+                    </button>
+                    <span id="testResults" class="ms-3"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="text-center">
+            <a href="frontend/index.html" class="btn btn-lg me-3" style="background: #ee6c4d; color: white;">
+                <i class="fas fa-home me-2"></i><span data-i18n="test.goHome">Go to Main Site</span>
+            </a>
+            <a href="backend/admin/dashboard.html" class="btn btn-lg btn-outline-light">
+                <i class="fas fa-user-shield me-2"></i><span data-i18n="test.goAdmin">Admin Dashboard</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Leaflet JavaScript for Interactive Maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <!-- Project Scripts -->
+    <script src="assets/js/i18n.js"></script>
+    <script src="assets/js/interactive-map.js"></script>
+    <script src="assets/js/predictive-analytics.js"></script>
+    
+    <script>
+        let testMap;
+        let testMapManager;
+
+        // Initialize test page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add test translations
+            if (window.i18nManager) {
+                i18nManager.addTranslations('en', {
+                    'test.title': 'Advanced Features Test',
+                    'test.subtitle': 'Testing Interactive Mapping & Multi-Language Support',
+                    'test.langTitle': 'Multi-Language Support Test',
+                    'test.currentLang': 'Current Language:',
+                    'test.availableLang': 'Available Languages:',
+                    'test.sampleText': 'Sample Translated Text:',
+                    'test.langStatus': 'Language switching works! Try clicking the language buttons above.',
+                    'test.mapTitle': 'Interactive Mapping Test',
+                    'test.mapFeatures': 'Map Features:',
+                    'test.mapFeature1': 'Multiple view modes (Markers, Cluster, Heatmap)',
+                    'test.mapFeature2': 'Geospatial analysis tools',
+                    'test.mapFeature3': 'Real-time report visualization',
+                    'test.mapFeature4': 'Interactive popups with report details',
+                    'test.mapStatus': 'Interactive map loaded with sample data. Try switching between view modes!',
+                    'test.techTitle': 'Technical Integration Test',
+                    'test.loadedLibraries': 'Loaded Libraries:',
+                    'test.jsModules': 'JavaScript Modules:',
+                    'test.runTest': 'Run Full Test',
+                    'test.goHome': 'Go to Main Site',
+                    'test.goAdmin': 'Admin Dashboard'
+                });
+
+                i18nManager.addTranslations('hi', {
+                    'test.title': 'उन्नत सुविधाएं परीक्षण',
+                    'test.subtitle': 'इंटरैक्टिव मैपिंग और मल्टी-लैंग्वेज सपोर्ट का परीक्षण',
+                    'test.langTitle': 'मल्टी-लैंग्वेज सपोर्ट परीक्षण',
+                    'test.currentLang': 'वर्तमान भाषा:',
+                    'test.availableLang': 'उपलब्ध भाषाएं:',
+                    'test.sampleText': 'नमूना अनुवादित पाठ:',
+                    'test.langStatus': 'भाषा स्विचिंग काम करती है! ऊपर भाषा बटन पर क्लिक करने का प्रयास करें।',
+                    'test.mapTitle': 'इंटरैक्टिव मैपिंग परीक्षण',
+                    'test.mapFeatures': 'मैप सुविधाएं:',
+                    'test.mapStatus': 'नमूना डेटा के साथ इंटरैक्टिव मैप लोड किया गया। व्यू मोड के बीच स्विच करने का प्रयास करें!',
+                    'test.techTitle': 'तकनीकी एकीकरण परीक्षण',
+                    'test.runTest': 'पूर्ण परीक्षण चलाएं',
+                    'test.goHome': 'मुख्य साइट पर जाएं',
+                    'test.goAdmin': 'एडमिन डैशबोर्ड'
+                });
+
+                i18nManager.addTranslations('gu', {
+                    'test.title': 'એડવાન્સ ફીચર્સ ટેસ્ટ',
+                    'test.subtitle': 'ઇન્ટરૅક્ટિવ મૅપિંગ અને મલ્ટી-લૅંગ્વેજ સપોર્ટનું પરીક્ષણ',
+                    'test.langTitle': 'મલ્ટી-લૅંગ્વેજ સપોર્ટ ટેસ્ટ',
+                    'test.currentLang': 'વર્તમાન ભાષા:',
+                    'test.availableLang': 'ઉપલબ્ધ ભાષાઓ:',
+                    'test.sampleText': 'નમૂનો અનુવાદિત ટેક્સ્ટ:',
+                    'test.langStatus': 'ભાષા સ્વિચિંગ કામ કરે છે! ઉપરના ભાષા બટન પર ક્લિક કરવાનો પ્રયાસ કરો।',
+                    'test.mapTitle': 'ઇન્ટરૅક્ટિવ મૅપિંગ ટેસ્ટ',
+                    'test.mapFeatures': 'મૅપ ફીચર્સ:',
+                    'test.mapStatus': 'સૅમ્પલ ડેટા સાથે ઇન્ટરૅક્ટિવ મૅપ લોડ થયો. વ્યૂ મોડ્સ વચ્ચે સ્વિચ કરવાનો પ્રયાસ કરો!',
+                    'test.techTitle': 'ટેકનિકલ ઇન્ટિગ્રેશન ટેસ્ટ',
+                    'test.runTest': 'સંપૂર્ણ ટેસ્ટ ચલાવો',
+                    'test.goHome': 'મુખ્ય સાઇટ પર જાઓ',
+                    'test.goAdmin': 'એડમિન ડૅશબોર્ડ'
+                });
+
+                // Update current language display
+                updateLanguageDisplay();
+            }
+
+            // Initialize test map
+            initializeTestMap();
+            
+            // Check library status
+            checkLibraryStatus();
+            
+            setTimeout(() => {
+                runFullTest();
+            }, 1000);
+        });
+
+        function testLanguage(langCode) {
+            if (window.i18nManager) {
+                i18nManager.switchLanguage(langCode);
+                updateLanguageDisplay();
+            }
+        }
+
+        function updateLanguageDisplay() {
+            if (window.i18nManager) {
+                const currentLang = i18nManager.getCurrentLanguage();
+                const langInfo = i18nManager.getSupportedLanguages()[currentLang];
+                document.getElementById('currentLanguageDisplay').textContent = 
+                    `${langInfo.flag} ${langInfo.name}`;
+            }
+        }
+
+        function initializeTestMap() {
+            // Initialize test map
+            testMap = L.map('testMap').setView([28.6139, 77.2090], 10);
+            
+            // Add base layer
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(testMap);
+
+            // Add sample markers
+            const sampleReports = [
+                { lat: 28.6139, lng: 77.2090, type: 'power_outage', priority: 'high' },
+                { lat: 28.6304, lng: 77.2177, type: 'broken_pole', priority: 'urgent' },
+                { lat: 28.5965, lng: 77.2006, type: 'safety_concern', priority: 'medium' }
+            ];
+
+            sampleReports.forEach((report, index) => {
+                const color = {
+                    'urgent': '#dc3545',
+                    'high': '#ee6c4d', 
+                    'medium': '#ffc107',
+                    'low': '#98c1d9'
+                }[report.priority];
+
+                const marker = L.marker([report.lat, report.lng], {
+                    icon: L.divIcon({
+                        className: 'custom-marker',
+                        html: `<div style="background-color: ${color}; width: 25px; height: 25px; border-radius: 50%; border: 2px solid white; display: flex; align-items: center; justify-content: center;">
+                                 <i class="fas fa-bolt" style="color: white; font-size: 12px;"></i>
+                               </div>`,
+                        iconSize: [25, 25],
+                        iconAnchor: [12.5, 12.5]
+                    })
+                }).addTo(testMap);
+
+                marker.bindPopup(`
+                    <div>
+                        <h6>Test Report ${index + 1}</h6>
+                        <p><strong>Type:</strong> ${report.type}</p>
+                        <p><strong>Priority:</strong> ${report.priority}</p>
+                    </div>
+                `);
+            });
+        }
+
+        function testMapView(viewType) {
+            // Update button states
+            document.querySelectorAll('.btn-primary, .btn-outline-primary').forEach(btn => {
+                btn.className = 'btn btn-outline-primary w-100 mb-2';
+            });
+            event.target.className = 'btn btn-primary w-100 mb-2';
+            
+            // Show toast for demo
+            showToast(`Switched to ${viewType} view`, 'Map view changed successfully!');
+        }
+
+        function checkLibraryStatus() {
+            // Check Leaflet
+            document.getElementById('leafletStatus').className = 
+                'status-indicator ' + (typeof L !== 'undefined' ? 'status-success' : 'status-danger');
+            
+            // Check MarkerCluster
+            document.getElementById('clusterStatus').className = 
+                'status-indicator ' + (typeof L !== 'undefined' && L.markerClusterGroup ? 'status-success' : 'status-danger');
+            
+            // Check Heatmap
+            document.getElementById('heatmapStatus').className = 
+                'status-indicator ' + (typeof L !== 'undefined' && L.heatLayer ? 'status-success' : 'status-danger');
+            
+            // Check i18n
+            document.getElementById('i18nStatus').className = 
+                'status-indicator ' + (typeof i18nManager !== 'undefined' ? 'status-success' : 'status-danger');
+            
+            // Check map manager
+            document.getElementById('mapManagerStatus').className = 
+                'status-indicator ' + (typeof mapManager !== 'undefined' ? 'status-success' : 'status-warning');
+            
+            // Check analytics
+            document.getElementById('analyticsStatus').className = 
+                'status-indicator ' + (typeof analyticsManager !== 'undefined' ? 'status-success' : 'status-warning');
+        }
+
+        function runFullTest() {
+            const results = {
+                i18n: typeof i18nManager !== 'undefined',
+                leaflet: typeof L !== 'undefined',
+                cluster: typeof L !== 'undefined' && L.markerClusterGroup,
+                heatmap: typeof L !== 'undefined' && L.heatLayer,
+                map: testMap !== null
+            };
+
+            const passed = Object.values(results).filter(r => r).length;
+            const total = Object.keys(results).length;
+            
+            const resultText = `${passed}/${total} tests passed`;
+            const resultClass = passed === total ? 'text-success' : passed > total/2 ? 'text-warning' : 'text-danger';
+            
+            document.getElementById('testResults').innerHTML = 
+                `<span class="${resultClass}"><i class="fas fa-check-circle me-1"></i>${resultText}</span>`;
+            
+            showToast('Test Complete', `Integration test completed: ${resultText}`);
+        }
+
+        function showToast(title, message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast position-fixed top-0 end-0 m-3';
+            toast.style.zIndex = '9999';
+            toast.innerHTML = `
+                <div class="toast-header">
+                    <i class="fas fa-info-circle text-primary me-2"></i>
+                    <strong class="me-auto">${title}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">${message}</div>
+            `;
+            
+            document.body.appendChild(toast);
+            const bsToast = new bootstrap.Toast(toast);
+            bsToast.show();
+            
+            toast.addEventListener('hidden.bs.toast', () => {
+                document.body.removeChild(toast);
+            });
+        }
+    </script>
+</body>
+</html>

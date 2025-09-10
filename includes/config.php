@@ -106,6 +106,11 @@ class Database {
             phone VARCHAR(20) DEFAULT NULL,
             email VARCHAR(100) DEFAULT NULL,
             notifications TINYINT(1) DEFAULT 0,
+            -- Dynamic form fields based on issue type
+            outage_area ENUM('home', 'area') DEFAULT NULL COMMENT 'For power outage: home or area affected',
+            pole_number VARCHAR(50) DEFAULT NULL COMMENT 'For broken pole: pole identification number',
+            wire_pole_number VARCHAR(50) DEFAULT NULL COMMENT 'For damaged wire: nearest pole number',
+            bill_number VARCHAR(100) DEFAULT NULL COMMENT 'For billing issue: customer bill number',
             status ENUM('reported', 'in_progress', 'resolved', 'closed', 'cancelled') DEFAULT 'reported',
             admin_notes TEXT DEFAULT NULL,
             assigned_to VARCHAR(100) DEFAULT NULL,

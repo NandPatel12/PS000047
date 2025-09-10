@@ -123,10 +123,32 @@ function generateSampleReport($referenceId) {
     $createdDate = date('Y-m-d H:i:s', time() - ($daysAgo * 24 * 60 * 60));
     $updatedDate = date('Y-m-d H:i:s', time() - (max(0, $daysAgo - rand(1, 5)) * 24 * 60 * 60));
     
+    $issueType = $types[($reportNumber - 1) % count($types)];
+    $outageArea = null;
+    $poleNumber = null;
+    $wirePoleNumber = null;
+    $billNumber = null;
+    
+    // Add dynamic fields based on issue type
+    switch ($issueType) {
+        case 'power_outage':
+            $outageArea = ($reportNumber % 2 === 0) ? 'home' : 'area';
+            break;
+        case 'broken_pole':
+            $poleNumber = 'EP-' . sprintf('%03d', $reportNumber + 100) . '-' . chr(65 + ($reportNumber % 26));
+            break;
+        case 'damaged_wire':
+            $wirePoleNumber = 'EP-' . sprintf('%03d', $reportNumber + 200) . '-' . chr(65 + ($reportNumber % 26));
+            break;
+        case 'billing_issue':
+            $billNumber = 'BILL-2024-' . sprintf('%02d', ($reportNumber % 12) + 1) . '-' . sprintf('%06d', 100000 + $reportNumber);
+            break;
+    }
+    
     return [
         'id' => $reportNumber,
         'reference_id' => $referenceId,
-        'issue_type' => $types[($reportNumber - 1) % count($types)],
+        'issue_type' => $issueType,
         'priority' => $priorities[($reportNumber - 1) % count($priorities)],
         'status' => $statuses[($reportNumber - 1) % count($statuses)],
         'description' => "Sample description for report {$referenceId}. This is a detailed description of the issue that was reported by the user. The issue requires immediate attention and proper resolution.",
@@ -136,6 +158,10 @@ function generateSampleReport($referenceId) {
         'name' => "Demo User {$reportNumber}",
         'email' => "user{$reportNumber}@example.com",
         'phone' => "+1234567" . sprintf('%03d', $reportNumber),
+        'outage_area' => $outageArea,
+        'pole_number' => $poleNumber,
+        'wire_pole_number' => $wirePoleNumber,
+        'bill_number' => $billNumber,
         'notifications' => 1,
         'ip_address' => '192.168.1.' . (100 + ($reportNumber % 50)),
         'user_agent' => 'Mozilla/5.0 (Demo Browser)',

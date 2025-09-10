@@ -1243,6 +1243,19 @@
             const modal = new bootstrap.Modal(document.getElementById('reportDetailModal'));
             
             if (report) {
+                let dynamicFieldsHtml = '';
+                
+                // Show relevant dynamic fields based on issue type
+                if (report.issue_type === 'power_outage' && report.outage_area) {
+                    dynamicFieldsHtml += `<tr><td><strong>Affected Area:</strong></td><td><span class="badge bg-secondary">${report.outage_area === 'home' ? 'Your Home Only' : 'Your Area'}</span></td></tr>`;
+                } else if (report.issue_type === 'broken_pole' && report.pole_number) {
+                    dynamicFieldsHtml += `<tr><td><strong>Pole Number:</strong></td><td><code>${report.pole_number}</code></td></tr>`;
+                } else if (report.issue_type === 'damaged_wire' && report.wire_pole_number) {
+                    dynamicFieldsHtml += `<tr><td><strong>Nearest Pole:</strong></td><td><code>${report.wire_pole_number}</code></td></tr>`;
+                } else if (report.issue_type === 'billing_issue' && report.bill_number) {
+                    dynamicFieldsHtml += `<tr><td><strong>Bill Number:</strong></td><td><code>${report.bill_number}</code></td></tr>`;
+                }
+                
                 document.getElementById('reportDetailContent').innerHTML = `
                     <div class="row">
                         <div class="col-md-6">
@@ -1250,6 +1263,7 @@
                             <table class="table table-sm">
                                 <tr><td><strong>Reference:</strong></td><td>${report.reference_id}</td></tr>
                                 <tr><td><strong>Type:</strong></td><td>${dashboard.formatIssueType(report.issue_type)}</td></tr>
+                                ${dynamicFieldsHtml}
                                 <tr><td><strong>Priority:</strong></td><td><span class="badge ${dashboard.getPriorityBadgeClass(report.priority)}">${dashboard.capitalize(report.priority)}</span></td></tr>
                                 <tr><td><strong>Status:</strong></td><td>${dashboard.createStatusDropdown(report)}</td></tr>
                                 <tr><td><strong>Submitted:</strong></td><td>${dashboard.formatDateTime(report.created_at)}</td></tr>

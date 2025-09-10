@@ -1,6 +1,3 @@
--- Public Feedback System Database Schema
--- Run this script to create the database and tables manually
-
 -- Create database
 CREATE DATABASE IF NOT EXISTS public_feedback_system 
 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -21,6 +18,10 @@ CREATE TABLE IF NOT EXISTS reports (
     phone VARCHAR(20) DEFAULT NULL,
     email VARCHAR(100) DEFAULT NULL,
     notifications TINYINT(1) DEFAULT 0,
+    outage_area ENUM('home', 'area') DEFAULT NULL,
+    pole_number VARCHAR(50) DEFAULT NULL,
+    wire_pole_number VARCHAR(50) DEFAULT NULL,
+    bill_number VARCHAR(100) DEFAULT NULL,
     status ENUM('reported', 'in_progress', 'resolved', 'closed', 'cancelled') DEFAULT 'reported',
     admin_notes TEXT DEFAULT NULL,
     assigned_to VARCHAR(100) DEFAULT NULL,
@@ -103,14 +104,6 @@ VALUES (
     'admin'
 ) ON DUPLICATE KEY UPDATE username = username;
 
--- Insert sample data for testing (optional)
-INSERT INTO reports (reference_id, issue_type, priority, description, address, latitude, longitude, name, email, status) VALUES
-('REP20250101001', 'power_outage', 'high', 'Power outage affecting entire residential block. Started around 8 PM last night.', '123 Main Street, Downtown', 40.7128, -74.0060, 'John Doe', 'john@example.com', 'reported'),
-('REP20250101002', 'broken_pole', 'urgent', 'Electricity pole damaged by storm, leaning dangerously over the road.', 'Corner of Oak Ave and Pine St', 40.7589, -73.9851, 'Jane Smith', 'jane@example.com', 'in_progress'),
-('REP20250101003', 'safety_concern', 'medium', 'Exposed electrical wires near playground area. Children might be at risk.', 'Central Park, Near Playground', 40.7812, -73.9665, 'Mike Johnson', 'mike@example.com', 'reported'),
-('REP20250101004', 'service_improvement', 'low', 'Suggest installing more street lights in this area for better visibility.', 'Elm Street between 5th and 6th Ave', 40.7505, -73.9934, 'Sarah Wilson', 'sarah@example.com', 'reported'),
-('REP20250101005', 'billing_issue', 'medium', 'My electricity bill seems unusually high this month compared to previous months.', '456 Second Avenue, Apt 4B', 40.7282, -73.9942, 'David Brown', 'david@example.com', 'resolved');
-
 -- Create a view for report statistics
 CREATE OR REPLACE VIEW report_stats AS
 SELECT 
@@ -154,8 +147,4 @@ CREATE INDEX idx_reports_status_priority ON reports(status, priority);
 CREATE INDEX idx_reports_created_date ON reports(DATE(created_at));
 CREATE INDEX idx_logs_action_date ON system_logs(action, created_at);
 
--- Grant permissions (adjust as needed for your setup)
--- GRANT SELECT, INSERT, UPDATE, DELETE ON public_feedback_system.* TO 'feedback_user'@'localhost';
--- FLUSH PRIVILEGES;
 
-SELECT 'Database setup completed successfully!' as message;

@@ -75,6 +75,37 @@ try {
         $errors['priority'] = 'Invalid priority level selected.';
     }
 
+    // Validate dynamic fields based on issue type
+    if (!empty($_POST['issue_type'])) {
+        switch ($_POST['issue_type']) {
+            case 'power_outage':
+                if (empty($_POST['outage_area'])) {
+                    $errors['outage_area'] = 'Please select the affected area for power outage.';
+                } elseif (!in_array($_POST['outage_area'], ['home', 'area'])) {
+                    $errors['outage_area'] = 'Invalid affected area selected.';
+                }
+                break;
+                
+            case 'broken_pole':
+                if (empty($_POST['pole_number']) || trim($_POST['pole_number']) === '') {
+                    $errors['pole_number'] = 'Please enter the electricity pole number.';
+                }
+                break;
+                
+            case 'damaged_wire':
+                if (empty($_POST['wire_pole_number']) || trim($_POST['wire_pole_number']) === '') {
+                    $errors['wire_pole_number'] = 'Please enter the nearest pole number to the damaged wire.';
+                }
+                break;
+                
+            case 'billing_issue':
+                if (empty($_POST['bill_number']) || trim($_POST['bill_number']) === '') {
+                    $errors['bill_number'] = 'Please enter your electricity bill number.';
+                }
+                break;
+        }
+    }
+
     // If there are validation errors, return them
     if (!empty($errors)) {
         $response['errors'] = $errors;
@@ -113,6 +144,10 @@ try {
             phone VARCHAR(20) NOT NULL,
             email VARCHAR(100) NOT NULL,
             notifications TINYINT(1) DEFAULT 0,
+            outage_area ENUM('home', 'area') DEFAULT NULL,
+            pole_number VARCHAR(50) DEFAULT NULL,
+            wire_pole_number VARCHAR(50) DEFAULT NULL,
+            bill_number VARCHAR(100) DEFAULT NULL,
             status VARCHAR(20) DEFAULT 'reported',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -125,11 +160,13 @@ try {
         // Insert the report
         $insertSQL = "INSERT INTO reports (
             reference_id, issue_type, priority, description, address, 
-            latitude, longitude, name, phone, email, notifications, 
+            latitude, longitude, name, phone, email, notifications,
+            outage_area, pole_number, wire_pole_number, bill_number,
             ip_address, user_agent
         ) VALUES (
             :reference_id, :issue_type, :priority, :description, :address,
             :latitude, :longitude, :name, :phone, :email, :notifications,
+            :outage_area, :pole_number, :wire_pole_number, :bill_number,
             :ip_address, :user_agent
         )";
 
@@ -146,6 +183,10 @@ try {
             'phone' => $validatedData['phone'],
             'email' => $validatedData['email'],
             'notifications' => !empty($_POST['notifications']) ? 1 : 0,
+            'outage_area' => !empty($_POST['outage_area']) ? $_POST['outage_area'] : null,
+            'pole_number' => !empty($_POST['pole_number']) ? trim($_POST['pole_number']) : null,
+            'wire_pole_number' => !empty($_POST['wire_pole_number']) ? trim($_POST['wire_pole_number']) : null,
+            'bill_number' => !empty($_POST['bill_number']) ? trim($_POST['bill_number']) : null,
             'ip_address' => $_SERVER['REMOTE_ADDR'] ?? null,
             'user_agent' => $_SERVER['HTTP_USER_AGENT'] ?? null
         ]);

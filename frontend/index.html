@@ -209,7 +209,6 @@
     <main class="container my-5">
         <!-- Interactive Map Section -->
         
-        
         <div class="row justify-content-center">
             <div class="col-lg-8">
                 <!-- Report Form -->
@@ -239,6 +238,98 @@
                                 </select>
                                 <div class="invalid-feedback">
                                     Please select the type of issue you're reporting.
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Issue Type Specific Fields -->
+                            <!-- Power Outage Options -->
+                            <div class="mb-3 d-none" id="powerOutageOptions">
+                                <label class="form-label">
+                                    <i class="fas fa-home me-2" style="color: #3d5a80;"></i>Affected Area *
+                                </label>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <input type="radio" class="btn-check" name="outage_area" id="outage-home" value="home">
+                                        <label class="priority-card w-100" for="outage-home">
+                                            <i class="fas fa-home mb-2" style="color: #3d5a80;"></i>
+                                            <div><strong>Your Home Only</strong></div>
+                                            <small>Power issue specific to your property</small>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="radio" class="btn-check" name="outage_area" id="outage-area" value="area">
+                                        <label class="priority-card w-100" for="outage-area">
+                                            <i class="fas fa-map-marked-alt mb-2" style="color: #ee6c4d;"></i>
+                                            <div><strong>Your Area</strong></div>
+                                            <small>Multiple homes/buildings affected</small>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please select the affected area.
+                                </div>
+                            </div>
+
+                            <!-- Broken Pole Number -->
+                            <div class="mb-3 d-none" id="brokenPoleOptions">
+                                <label for="poleNumber" class="form-label">
+                                    <i class="fas fa-hashtag me-2" style="color: #3d5a80;"></i>Electricity Pole Number *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="poleNumber" 
+                                    name="pole_number" 
+                                    placeholder="Enter the pole number (e.g., EP-001, POLE-123)"
+                                    maxlength="20">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Look for the number printed on the electricity pole. If not visible, describe the pole location.
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please enter the electricity pole number.
+                                </div>
+                            </div>
+
+                            <!-- Damaged Wire Pole Number -->
+                            <div class="mb-3 d-none" id="damagedWireOptions">
+                                <label for="wirePoleNumber" class="form-label">
+                                    <i class="fas fa-hashtag me-2" style="color: #3d5a80;"></i>Nearest Pole Number *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="wirePoleNumber" 
+                                    name="wire_pole_number" 
+                                    placeholder="Enter the nearest pole number (e.g., EP-001, POLE-123)"
+                                    maxlength="20">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Enter the pole number closest to the damaged wire/cable for quick identification.
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please enter the nearest pole number to the damaged wire.
+                                </div>
+                            </div>
+
+                            <!-- Billing Issue Bill Number -->
+                            <div class="mb-3 d-none" id="billingIssueOptions">
+                                <label for="billNumber" class="form-label">
+                                    <i class="fas fa-receipt me-2" style="color: #3d5a80;"></i>Bill Number *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    class="form-control" 
+                                    id="billNumber" 
+                                    name="bill_number" 
+                                    placeholder="Enter your electricity bill number"
+                                    maxlength="30">
+                                <div class="form-text">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    You can find your bill number on your electricity bill statement.
+                                </div>
+                                <div class="invalid-feedback">
+                                    Please enter your electricity bill number.
                                 </div>
                             </div>
 
@@ -510,6 +601,72 @@
     <script src="../assets/js/geolocation.js"></script>
     
     <script>
+        // Dynamic form sections based on issue type
+        document.getElementById('issueType').addEventListener('change', function() {
+            const selectedType = this.value;
+            
+            // Hide all dynamic sections first
+            const dynamicSections = [
+                'powerOutageOptions',
+                'brokenPoleOptions', 
+                'damagedWireOptions',
+                'billingIssueOptions'
+            ];
+            
+            dynamicSections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.classList.add('d-none');
+                    // Clear required attribute from hidden fields
+                    const inputs = section.querySelectorAll('input, select, textarea');
+                    inputs.forEach(input => {
+                        input.removeAttribute('required');
+                        input.value = '';
+                        input.classList.remove('is-invalid');
+                    });
+                }
+            });
+            
+            // Show relevant section based on selection
+            let targetSection = null;
+            let requiredFields = [];
+            
+            switch(selectedType) {
+                case 'power_outage':
+                    targetSection = 'powerOutageOptions';
+                    requiredFields = ['outage_area'];
+                    break;
+                case 'broken_pole':
+                    targetSection = 'brokenPoleOptions';
+                    requiredFields = ['pole_number'];
+                    break;
+                case 'damaged_wire':
+                    targetSection = 'damagedWireOptions';
+                    requiredFields = ['wire_pole_number'];
+                    break;
+                case 'billing_issue':
+                    targetSection = 'billingIssueOptions';
+                    requiredFields = ['bill_number'];
+                    break;
+            }
+            
+            // Show the target section and set required fields
+            if (targetSection) {
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('d-none');
+                    
+                    // Set required attribute for relevant fields
+                    requiredFields.forEach(fieldName => {
+                        const field = section.querySelector(`[name="${fieldName}"]`);
+                        if (field) {
+                            field.setAttribute('required', 'required');
+                        }
+                    });
+                }
+            }
+        });
+
         // Form submission handler
         document.getElementById('reportForm').addEventListener('submit', async function(e) {
             e.preventDefault();

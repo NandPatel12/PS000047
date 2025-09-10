@@ -78,6 +78,10 @@ class InternationalizationManager {
                 'message.submitting': 'Submitting...',
 
                 // Map & Analytics
+                'map.title': 'View Reports in Your Area',
+                'map.legend': 'Map Legend',
+                'map.tip': 'Helpful Tip',
+                'map.description': 'See reports from your neighborhood to understand common issues and avoid duplicate submissions.',
                 'map.markers': 'Individual Markers',
                 'map.cluster': 'Clustered View',
                 'map.heatmap': 'Heatmap View',
@@ -140,6 +144,10 @@ class InternationalizationManager {
                 'message.submitting': 'जमा कर रहे हैं...',
 
                 // Map (Hindi)
+                'map.title': 'अपने क्षेत्र में रिपोर्ट्स देखें',
+                'map.legend': 'मैप लेजेंड',
+                'map.tip': 'उपयोगी सुझाव',
+                'map.description': 'सामान्य समस्याओं को समझने और डुप्लिकेट सबमिशन से बचने के लिए अपने पड़ोस की रिपोर्ट्स देखें।',
                 'map.markers': 'व्यक्तिगत मार्करस',
                 'map.cluster': 'क्लस्टर्ड व्यू',
                 'map.heatmap': 'हीटमैप व्यू',
@@ -203,6 +211,10 @@ class InternationalizationManager {
                 'message.submitting': 'જમા કરી રહ્યા છીએ...',
 
                 // Map & Analytics (Gujarati)
+                'map.title': 'તમારા વિસ્તારમાં રિપોર્ટ્સ જુઓ',
+                'map.legend': 'મૅપ લેજેંડ',
+                'map.tip': 'ઉપયોગી ટિપ',
+                'map.description': 'સામાન્ય સમસ્યાઓને સમજવા અને ડુપ્લિકેટ સબમિશનથી બચવા માટે તમારા પડોશની રિપોર્ટ્સ જુઓ।',
                 'map.markers': 'વ્યક્તિગત માર્કર્સ',
                 'map.cluster': 'ક્લસ્ટરડ વ્યૂ',
                 'map.heatmap': 'હીટમૅપ વ્યૂ',

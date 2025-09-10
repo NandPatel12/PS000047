@@ -288,6 +288,39 @@
                 const priorityClass = this.getPriorityClass(report.priority);
                 const issueTypeFormatted = this.formatIssueType(report.issue_type);
                 
+                // Generate dynamic fields HTML based on issue type
+                let dynamicFieldsHtml = '';
+                if (report.issue_type === 'power_outage' && report.outage_area) {
+                    const areaLabel = report.outage_area === 'home' ? 'Your Home Only' : 'Your Area';
+                    dynamicFieldsHtml = `
+                        <div class="info-row">
+                            <strong class="text-primary">Affected Area:</strong><br>
+                            <span class="badge bg-secondary">${areaLabel}</span>
+                        </div>
+                    `;
+                } else if (report.issue_type === 'broken_pole' && report.pole_number) {
+                    dynamicFieldsHtml = `
+                        <div class="info-row">
+                            <strong class="text-primary">Pole Number:</strong><br>
+                            <code class="fs-6">${report.pole_number}</code>
+                        </div>
+                    `;
+                } else if (report.issue_type === 'damaged_wire' && report.wire_pole_number) {
+                    dynamicFieldsHtml = `
+                        <div class="info-row">
+                            <strong class="text-primary">Nearest Pole Number:</strong><br>
+                            <code class="fs-6">${report.wire_pole_number}</code>
+                        </div>
+                    `;
+                } else if (report.issue_type === 'billing_issue' && report.bill_number) {
+                    dynamicFieldsHtml = `
+                        <div class="info-row">
+                            <strong class="text-primary">Bill Number:</strong><br>
+                            <code class="fs-6">${report.bill_number}</code>
+                        </div>
+                    `;
+                }
+                
                 detailsDiv.innerHTML = `
                     <div class="card report-detail-card">
                         <div class="card-header bg-light">
@@ -317,6 +350,7 @@
                                             ${report.priority.charAt(0).toUpperCase() + report.priority.slice(1)}
                                         </span>
                                     </div>
+                                    ${dynamicFieldsHtml}
                                 </div>
                                 <div class="col-md-6">
                                     <div class="info-row">

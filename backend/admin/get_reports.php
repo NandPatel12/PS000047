@@ -32,7 +32,15 @@ try {
         );
 
         // Fetch reports from database
-        $stmt = $pdo->query("SELECT * FROM reports ORDER BY created_at DESC LIMIT 50");
+        $stmt = $pdo->query("SELECT *, 
+            CASE 
+                WHEN outage_area IS NOT NULL THEN outage_area
+                WHEN pole_number IS NOT NULL THEN pole_number
+                WHEN wire_pole_number IS NOT NULL THEN wire_pole_number
+                WHEN bill_number IS NOT NULL THEN bill_number
+                ELSE NULL
+            END as dynamic_field_value
+            FROM reports ORDER BY created_at DESC LIMIT 50");
         $reports = $stmt->fetchAll();
         
         if (!empty($reports)) {
@@ -54,10 +62,32 @@ try {
         $statuses = ['reported', 'in_progress', 'resolved'];
         
         for ($i = 1; $i <= 25; $i++) {
+            $issueType = $types[array_rand($types)];
+            $outageArea = null;
+            $poleNumber = null;
+            $wirePoleNumber = null;
+            $billNumber = null;
+            
+            // Add dynamic fields based on issue type
+            switch ($issueType) {
+                case 'power_outage':
+                    $outageArea = rand(0, 1) ? 'home' : 'area';
+                    break;
+                case 'broken_pole':
+                    $poleNumber = 'EP-' . sprintf('%03d', rand(1, 999)) . '-' . chr(65 + rand(0, 25));
+                    break;
+                case 'damaged_wire':
+                    $wirePoleNumber = 'EP-' . sprintf('%03d', rand(1, 999)) . '-' . chr(65 + rand(0, 25));
+                    break;
+                case 'billing_issue':
+                    $billNumber = 'BILL-2024-' . sprintf('%02d', rand(1, 12)) . '-' . sprintf('%06d', rand(100000, 999999));
+                    break;
+            }
+            
             $sampleReports[] = [
                 'id' => $i,
                 'reference_id' => 'REP202501' . sprintf('%03d', $i),
-                'issue_type' => $types[array_rand($types)],
+                'issue_type' => $issueType,
                 'priority' => $priorities[array_rand($priorities)],
                 'status' => $statuses[array_rand($statuses)],
                 'description' => "Sample description for report {$i}. This is a detailed description of the issue that was reported by the user.",
@@ -65,6 +95,10 @@ try {
                 'name' => "User {$i}",
                 'email' => "user{$i}@example.com",
                 'phone' => "+1234567" . sprintf('%03d', $i),
+                'outage_area' => $outageArea,
+                'pole_number' => $poleNumber,
+                'wire_pole_number' => $wirePoleNumber,
+                'bill_number' => $billNumber,
                 'created_at' => date('Y-m-d H:i:s', time() - rand(0, 7 * 24 * 60 * 60)),
                 'updated_at' => date('Y-m-d H:i:s', time() - rand(0, 24 * 60 * 60)),
                 'latitude' => number_format(40.7128 + (rand(-100, 100) / 1000), 6),
